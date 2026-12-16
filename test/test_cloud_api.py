@@ -790,6 +790,12 @@ class TestCloudApi(unittest.TestCase):
         """
         pass
 
+    def test_cloud_servers_monitoring_events_list(self) -> None:
+        """Test case for cloud_servers_monitoring_events_list
+
+        """
+        pass
+
     def test_cloud_servers_monitoring_retrieve(self) -> None:
         """Test case for cloud_servers_monitoring_retrieve
 

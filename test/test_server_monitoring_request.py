@@ -36,7 +36,10 @@ class TestServerMonitoringRequest(unittest.TestCase):
         model = ServerMonitoringRequest()
         if include_optional:
             return ServerMonitoringRequest(
-                enabled = True
+                enabled = True,
+                cpu_percent = 50,
+                ram_percent = 50,
+                net_out_mbps = 1
             )
         else:
             return ServerMonitoringRequest(

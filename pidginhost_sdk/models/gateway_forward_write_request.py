@@ -36,7 +36,7 @@ class GatewayForwardWriteRequest(BaseModel):
     public_ports: GatewayPortRangeRequest
     target: GatewayForwardTargetRequest
     allowed_sources: Optional[List[Annotated[str, Field(min_length=1, strict=True)]]] = Field(default=None, description="IPv4 networks; empty means any source.")
-    preserve_client_ip: Optional[StrictBool] = Field(default=None, description="Only false is accepted for now.")
+    preserve_client_ip: Optional[StrictBool] = Field(default=None, description="Keep the client's address. True needs a server whose default route goes through this gateway, and is refused with the reason otherwise. Left out of a new forward, it is true whenever that holds.")
     enabled: Optional[StrictBool] = None
     comment: Optional[Annotated[str, Field(strict=True, max_length=256)]] = None
     __properties: ClassVar[List[str]] = ["protocol", "public_ports", "target", "allowed_sources", "preserve_client_ip", "enabled", "comment"]

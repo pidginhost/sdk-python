@@ -886,7 +886,7 @@ class DomainApi:
     ) -> ContactsUpdateResponse:
         """domain_domain_contacts_create
 
-        Update a contact on this domain using a saved DomainRegistrant.
+        Update a contact from a saved registrant. The current address must confirm email changes.
 
         :param domain: (required)
         :type domain: str
@@ -957,7 +957,7 @@ class DomainApi:
     ) -> ApiResponse[ContactsUpdateResponse]:
         """domain_domain_contacts_create
 
-        Update a contact on this domain using a saved DomainRegistrant.
+        Update a contact from a saved registrant. The current address must confirm email changes.
 
         :param domain: (required)
         :type domain: str
@@ -1028,7 +1028,7 @@ class DomainApi:
     ) -> RESTResponseType:
         """domain_domain_contacts_create
 
-        Update a contact on this domain using a saved DomainRegistrant.
+        Update a contact from a saved registrant. The current address must confirm email changes.
 
         :param domain: (required)
         :type domain: str

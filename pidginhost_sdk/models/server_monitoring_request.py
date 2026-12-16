@@ -19,7 +19,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +30,10 @@ class ServerMonitoringRequest(BaseModel):
     ServerMonitoringRequest
     """ # noqa: E501
     enabled: StrictBool = Field(description="Email the account when this server stops unexpectedly or its host stops responding. Free.")
-    __properties: ClassVar[List[str]] = ["enabled"]
+    cpu_percent: Optional[Annotated[int, Field(le=100, strict=True, ge=50)]] = Field(default=None, description="Email when CPU usage stays above this percent for 10 minutes. Null turns it off.")
+    ram_percent: Optional[Annotated[int, Field(le=100, strict=True, ge=50)]] = Field(default=None, description="Email when memory usage stays above this percent for 10 minutes. Null turns it off.")
+    net_out_mbps: Optional[Annotated[int, Field(le=10000, strict=True, ge=1)]] = Field(default=None, description="Email when outbound traffic stays above this many Mbps for 10 minutes. Null turns it off.")
+    __properties: ClassVar[List[str]] = ["enabled", "cpu_percent", "ram_percent", "net_out_mbps"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -70,6 +74,21 @@ class ServerMonitoringRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if cpu_percent (nullable) is None
+        # and model_fields_set contains the field
+        if self.cpu_percent is None and "cpu_percent" in self.model_fields_set:
+            _dict['cpu_percent'] = None
+
+        # set to None if ram_percent (nullable) is None
+        # and model_fields_set contains the field
+        if self.ram_percent is None and "ram_percent" in self.model_fields_set:
+            _dict['ram_percent'] = None
+
+        # set to None if net_out_mbps (nullable) is None
+        # and model_fields_set contains the field
+        if self.net_out_mbps is None and "net_out_mbps" in self.model_fields_set:
+            _dict['net_out_mbps'] = None
+
         return _dict
 
     @classmethod
@@ -82,7 +101,10 @@ class ServerMonitoringRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "enabled": obj.get("enabled")
+            "enabled": obj.get("enabled"),
+            "cpu_percent": obj.get("cpu_percent"),
+            "ram_percent": obj.get("ram_percent"),
+            "net_out_mbps": obj.get("net_out_mbps")
         })
         return _obj
 

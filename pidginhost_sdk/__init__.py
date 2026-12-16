@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.18.0"
+__version__ = "0.19.0"
 
 # Define package exports
 __all__ = [
@@ -281,6 +281,9 @@ __all__ = [
     "LBUpgradeRequest",
     "LowBalanceSettingsRequest",
     "ModeEnum",
+    "MonitoringEvent",
+    "MonitoringEventKindEnum",
+    "MonitoringEventStateEnum",
     "NameserversUpdateRequest",
     "NameserversUpdateResponse",
     "NodeMetricsResponse",
@@ -326,6 +329,7 @@ __all__ = [
     "PaginatedInvoiceListList",
     "PaginatedK8sPortForwardList",
     "PaginatedLBFirewallRuleList",
+    "PaginatedMonitoringEventList",
     "PaginatedNodeOperationList",
     "PaginatedOSImageList",
     "PaginatedPoolRemovalJournalList",
@@ -489,6 +493,7 @@ __all__ = [
     "TicketStatusEnum",
     "TierEnum",
     "ToggleAutoPaymentResponse",
+    "ToggleCloudVMAccessRequest",
     "ToggleCloudVMAccessResponse",
     "ToggleInboundRequest",
     "TransferRoDomain",
@@ -769,6 +774,9 @@ from pidginhost_sdk.models.lb_upgrade_plan_response import LBUpgradePlanResponse
 from pidginhost_sdk.models.lb_upgrade_request import LBUpgradeRequest as LBUpgradeRequest
 from pidginhost_sdk.models.low_balance_settings_request import LowBalanceSettingsRequest as LowBalanceSettingsRequest
 from pidginhost_sdk.models.mode_enum import ModeEnum as ModeEnum
+from pidginhost_sdk.models.monitoring_event import MonitoringEvent as MonitoringEvent
+from pidginhost_sdk.models.monitoring_event_kind_enum import MonitoringEventKindEnum as MonitoringEventKindEnum
+from pidginhost_sdk.models.monitoring_event_state_enum import MonitoringEventStateEnum as MonitoringEventStateEnum
 from pidginhost_sdk.models.nameservers_update_request import NameserversUpdateRequest as NameserversUpdateRequest
 from pidginhost_sdk.models.nameservers_update_response import NameserversUpdateResponse as NameserversUpdateResponse
 from pidginhost_sdk.models.node_metrics_response import NodeMetricsResponse as NodeMetricsResponse
@@ -814,6 +822,7 @@ from pidginhost_sdk.models.paginated_inbound_route_list import PaginatedInboundR
 from pidginhost_sdk.models.paginated_invoice_list_list import PaginatedInvoiceListList as PaginatedInvoiceListList
 from pidginhost_sdk.models.paginated_k8s_port_forward_list import PaginatedK8sPortForwardList as PaginatedK8sPortForwardList
 from pidginhost_sdk.models.paginated_lb_firewall_rule_list import PaginatedLBFirewallRuleList as PaginatedLBFirewallRuleList
+from pidginhost_sdk.models.paginated_monitoring_event_list import PaginatedMonitoringEventList as PaginatedMonitoringEventList
 from pidginhost_sdk.models.paginated_node_operation_list import PaginatedNodeOperationList as PaginatedNodeOperationList
 from pidginhost_sdk.models.paginated_os_image_list import PaginatedOSImageList as PaginatedOSImageList
 from pidginhost_sdk.models.paginated_pool_removal_journal_list import PaginatedPoolRemovalJournalList as PaginatedPoolRemovalJournalList
@@ -977,6 +986,7 @@ from pidginhost_sdk.models.ticket_reply_response import TicketReplyResponse as T
 from pidginhost_sdk.models.ticket_status_enum import TicketStatusEnum as TicketStatusEnum
 from pidginhost_sdk.models.tier_enum import TierEnum as TierEnum
 from pidginhost_sdk.models.toggle_auto_payment_response import ToggleAutoPaymentResponse as ToggleAutoPaymentResponse
+from pidginhost_sdk.models.toggle_cloud_vm_access_request import ToggleCloudVMAccessRequest as ToggleCloudVMAccessRequest
 from pidginhost_sdk.models.toggle_cloud_vm_access_response import ToggleCloudVMAccessResponse as ToggleCloudVMAccessResponse
 from pidginhost_sdk.models.toggle_inbound_request import ToggleInboundRequest as ToggleInboundRequest
 from pidginhost_sdk.models.transfer_ro_domain import TransferRoDomain as TransferRoDomain

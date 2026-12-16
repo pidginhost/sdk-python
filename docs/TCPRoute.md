@@ -1,6 +1,6 @@
 # TCPRoute
 
-Serializer for TCPRoute resources with port validation.
+A Service route owns one public port for its protocol.
 
 ## Properties
 
@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **id** | **int** |  | [readonly] 
 **name** | **str** |  | 
 **namespace** | **str** |  | [optional] 
-**port** | **int** | External port to expose (blocked: 22, 6443, 50000, 50001) | 
+**port** | **int** | External port to expose and open on the public IP firewall | 
 **backend_service_name** | **str** | Name of the backend Kubernetes Service | 
 **backend_service_port** | **int** | Port of the backend Service | 
 **backend_namespace** | **str** | Namespace of the backend Service | [optional] [default to 'default']

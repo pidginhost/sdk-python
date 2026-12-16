@@ -27,11 +27,11 @@ from pydantic_core import to_jsonable_python
 
 class UDPRouteRequest(BaseModel):
     """
-    Serializer for UDPRoute resources with port validation.
+    A Service route owns one public port for its protocol.
     """ # noqa: E501
     name: Annotated[str, Field(min_length=1, strict=True, max_length=253)]
     namespace: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = None
-    port: Annotated[int, Field(le=65535, strict=True, ge=1)] = Field(description="External port to expose")
+    port: Annotated[int, Field(le=65535, strict=True, ge=1)] = Field(description="External port to expose and open on the public IP firewall")
     backend_service_name: Annotated[str, Field(min_length=1, strict=True, max_length=253)] = Field(description="Name of the backend Kubernetes Service")
     backend_service_port: Annotated[int, Field(le=65535, strict=True, ge=1)] = Field(description="Port of the backend Service")
     backend_namespace: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = Field(default='default', description="Namespace of the backend Service")

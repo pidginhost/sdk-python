@@ -21,14 +21,14 @@ from typing_extensions import Self
 
 class KubeVersionEnum(str, Enum):
     """
-    * `1.35.10` - 1.35.10 * `1.36.6` - 1.36.6
+    * `1.35.11` - 1.35.11 * `1.36.7` - 1.36.7
     """
 
     """
     allowed enum values
     """
-    ENUM_1_DOT_35_DOT_10 = '1.35.10'
-    ENUM_1_DOT_36_DOT_6 = '1.36.6'
+    ENUM_1_DOT_35_DOT_11 = '1.35.11'
+    ENUM_1_DOT_36_DOT_7 = '1.36.7'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -283,7 +283,7 @@ Name | Type | Description  | Notes
 # **domain_domain_contacts_create**
 > ContactsUpdateResponse domain_domain_contacts_create(domain, contacts_update_request)
 
-Update a contact on this domain using a saved DomainRegistrant.
+Update a contact from a saved registrant. The current address must confirm email changes.
 
 ### Example
 

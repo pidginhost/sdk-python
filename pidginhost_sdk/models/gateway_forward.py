@@ -36,7 +36,7 @@ class GatewayForward(BaseModel):
     public_ports: GatewayPortRange
     allowed_sources: Optional[Any]
     target: GatewayForwardTarget
-    preserve_client_ip: StrictBool = Field(description="Always false: the target sees the gateway's address.")
+    preserve_client_ip: StrictBool = Field(description="True: the target sees the client's address. False: it sees the gateway's address.")
     enabled: StrictBool
     comment: StrictStr
     changed_revision: StrictInt

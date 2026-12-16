@@ -27,11 +27,11 @@ from pydantic_core import to_jsonable_python
 
 class PatchedTCPRouteRequest(BaseModel):
     """
-    Serializer for TCPRoute resources with port validation.
+    A Service route owns one public port for its protocol.
     """ # noqa: E501
     name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = None
     namespace: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = None
-    port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1)]] = Field(default=None, description="External port to expose (blocked: 22, 6443, 50000, 50001)")
+    port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1)]] = Field(default=None, description="External port to expose and open on the public IP firewall")
     backend_service_name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = Field(default=None, description="Name of the backend Kubernetes Service")
     backend_service_port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1)]] = Field(default=None, description="Port of the backend Service")
     backend_namespace: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = Field(default='default', description="Namespace of the backend Service")
