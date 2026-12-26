@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from pidginhost_sdk.models.mode_enum import ModeEnum
@@ -32,8 +32,8 @@ class InboundRouteCreateRequest(BaseModel):
     """ # noqa: E501
     pattern: Annotated[str, Field(min_length=1, strict=True, max_length=128)]
     mode: ModeEnum
-    webhook_url: Optional[StrictStr] = None
-    forward_to: Optional[StrictStr] = None
+    webhook_url: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    forward_to: Optional[Annotated[str, Field(strict=True, max_length=254)]] = None
     __properties: ClassVar[List[str]] = ["pattern", "mode", "webhook_url", "forward_to"]
 
     model_config = ConfigDict(

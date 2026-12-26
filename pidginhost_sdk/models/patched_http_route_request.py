@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class PatchedHTTPRouteRequest(BaseModel):
     """
-    Serializer for HTTPRoute resources with automatic certificate issuance.
+    New routes use HTTP by default. Omit enable_tls on updates to keep the current listener.
     """ # noqa: E501
     name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = None
     namespace: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = None
@@ -36,7 +36,7 @@ class PatchedHTTPRouteRequest(BaseModel):
     backend_service_port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1)]] = Field(default=None, description="Port of the backend Service")
     backend_namespace: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = Field(default='default', description="Namespace of the backend Service")
     path_prefix: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1024)]] = Field(default='/', description="Path prefix to match (default: /)")
-    enable_tls: Optional[StrictBool] = Field(default=True, description="Enable TLS termination with automatic certificate issuance")
+    enable_tls: Optional[StrictBool] = Field(default=None, description="Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows.")
     __properties: ClassVar[List[str]] = ["name", "namespace", "hostnames", "backend_service_name", "backend_service_port", "backend_namespace", "path_prefix", "enable_tls"]
 
     model_config = ConfigDict(
@@ -97,7 +97,7 @@ class PatchedHTTPRouteRequest(BaseModel):
             "backend_service_port": obj.get("backend_service_port"),
             "backend_namespace": obj.get("backend_namespace") if obj.get("backend_namespace") is not None else 'default',
             "path_prefix": obj.get("path_prefix") if obj.get("path_prefix") is not None else '/',
-            "enable_tls": obj.get("enable_tls") if obj.get("enable_tls") is not None else True
+            "enable_tls": obj.get("enable_tls")
         })
         return _obj
 

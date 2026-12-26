@@ -23,6 +23,8 @@ from pidginhost_sdk.models.activate_free_dns_response import ActivateFreeDNSResp
 from pidginhost_sdk.models.activity_log_entry import ActivityLogEntry
 from pidginhost_sdk.models.activity_log_response import ActivityLogResponse
 from pidginhost_sdk.models.add_server_response import AddServerResponse
+from pidginhost_sdk.models.add_static_name_request import AddStaticNameRequest
+from pidginhost_sdk.models.add_static_site_request import AddStaticSiteRequest
 from pidginhost_sdk.models.address import Address
 from pidginhost_sdk.models.address_request import AddressRequest
 from pidginhost_sdk.models.api_credential import ApiCredential
@@ -38,9 +40,11 @@ from pidginhost_sdk.models.attachment_request import AttachmentRequest
 from pidginhost_sdk.models.blank_enum import BlankEnum
 from pidginhost_sdk.models.boot_iso import BootISO
 from pidginhost_sdk.models.bucket import Bucket
+from pidginhost_sdk.models.bucket_busy import BucketBusy
 from pidginhost_sdk.models.bucket_cancel_response import BucketCancelResponse
 from pidginhost_sdk.models.bucket_create_request import BucketCreateRequest
 from pidginhost_sdk.models.bucket_credentials import BucketCredentials
+from pidginhost_sdk.models.bucket_error import BucketError
 from pidginhost_sdk.models.bucket_resize_request import BucketResizeRequest
 from pidginhost_sdk.models.bucket_visibility_request import BucketVisibilityRequest
 from pidginhost_sdk.models.cli_session_create_response import CLISessionCreateResponse
@@ -78,6 +82,8 @@ from pidginhost_sdk.models.contact_type_enum import ContactTypeEnum
 from pidginhost_sdk.models.contacts_update_request import ContactsUpdateRequest
 from pidginhost_sdk.models.contacts_update_response import ContactsUpdateResponse
 from pidginhost_sdk.models.country_enum import CountryEnum
+from pidginhost_sdk.models.create_static_token_request import CreateStaticTokenRequest
+from pidginhost_sdk.models.created_static_token import CreatedStaticToken
 from pidginhost_sdk.models.credential_create_request import CredentialCreateRequest
 from pidginhost_sdk.models.currency_enum import CurrencyEnum
 from pidginhost_sdk.models.dns_glue import DNSGlue
@@ -92,6 +98,7 @@ from pidginhost_sdk.models.dashboard_resources import DashboardResources
 from pidginhost_sdk.models.dashboard_server import DashboardServer
 from pidginhost_sdk.models.deactivate_free_dns_request import DeactivateFreeDNSRequest
 from pidginhost_sdk.models.deactivate_free_dns_response import DeactivateFreeDNSResponse
+from pidginhost_sdk.models.dedicated_busy import DedicatedBusy
 from pidginhost_sdk.models.dedicated_hardware import DedicatedHardware
 from pidginhost_sdk.models.dedicated_rdns_request import DedicatedRDNSRequest
 from pidginhost_sdk.models.dedicated_server import DedicatedServer
@@ -155,6 +162,7 @@ from pidginhost_sdk.models.floating_ipv6 import FloatingIPv6
 from pidginhost_sdk.models.floating_ipv6_authorize_response import FloatingIPv6AuthorizeResponse
 from pidginhost_sdk.models.floating_ipv6_create_request import FloatingIPv6CreateRequest
 from pidginhost_sdk.models.floating_ipv6_unauthorize_response import FloatingIPv6UnauthorizeResponse
+from pidginhost_sdk.models.format_enum import FormatEnum
 from pidginhost_sdk.models.free_dns_domain import FreeDNSDomain
 from pidginhost_sdk.models.funds_balance_response import FundsBalanceResponse
 from pidginhost_sdk.models.funds_log import FundsLog
@@ -218,7 +226,9 @@ from pidginhost_sdk.models.http_route import HTTPRoute
 from pidginhost_sdk.models.http_route_request import HTTPRouteRequest
 from pidginhost_sdk.models.hardware_generation import HardwareGeneration
 from pidginhost_sdk.models.hosting_change_password_response import HostingChangePasswordResponse
+from pidginhost_sdk.models.hosting_change_password_unavailable import HostingChangePasswordUnavailable
 from pidginhost_sdk.models.hosting_lve_period import HostingLVEPeriod
+from pidginhost_sdk.models.hosting_plan_change_processing import HostingPlanChangeProcessing
 from pidginhost_sdk.models.hosting_service import HostingService
 from pidginhost_sdk.models.hosting_upgrade_option import HostingUpgradeOption
 from pidginhost_sdk.models.hosting_upgrade_options import HostingUpgradeOptions
@@ -271,6 +281,7 @@ from pidginhost_sdk.models.node_operation_status_enum import NodeOperationStatus
 from pidginhost_sdk.models.node_rrd_response import NodeRRDResponse
 from pidginhost_sdk.models.notification_settings_response import NotificationSettingsResponse
 from pidginhost_sdk.models.os_image import OSImage
+from pidginhost_sdk.models.open_static_deploy_request import OpenStaticDeployRequest
 from pidginhost_sdk.models.operation_enum import OperationEnum
 from pidginhost_sdk.models.paginated_api_token_list_list import PaginatedAPITokenListList
 from pidginhost_sdk.models.paginated_api_credential_list import PaginatedApiCredentialList
@@ -351,6 +362,7 @@ from pidginhost_sdk.models.patched_ssh_key_update_request import PatchedSSHKeyUp
 from pidginhost_sdk.models.patched_server_detail_request import PatchedServerDetailRequest
 from pidginhost_sdk.models.patched_tcp_route_request import PatchedTCPRouteRequest
 from pidginhost_sdk.models.patched_udp_route_request import PatchedUDPRouteRequest
+from pidginhost_sdk.models.patched_update_static_site_request import PatchedUpdateStaticSiteRequest
 from pidginhost_sdk.models.patched_volume_update_request import PatchedVolumeUpdateRequest
 from pidginhost_sdk.models.pay_with_funds_response import PayWithFundsResponse
 from pidginhost_sdk.models.pool_removal_item import PoolRemovalItem
@@ -416,6 +428,8 @@ from pidginhost_sdk.models.server_add_response import ServerAddResponse
 from pidginhost_sdk.models.server_detach_ipv4_response import ServerDetachIPv4Response
 from pidginhost_sdk.models.server_detail import ServerDetail
 from pidginhost_sdk.models.server_detail_request import ServerDetailRequest
+from pidginhost_sdk.models.server_generation_response import ServerGenerationResponse
+from pidginhost_sdk.models.server_generation_upgrade_request import ServerGenerationUpgradeRequest
 from pidginhost_sdk.models.server_monitoring import ServerMonitoring
 from pidginhost_sdk.models.server_monitoring_request import ServerMonitoringRequest
 from pidginhost_sdk.models.server_networks import ServerNetworks
@@ -430,6 +444,7 @@ from pidginhost_sdk.models.server_upgrade_response import ServerUpgradeResponse
 from pidginhost_sdk.models.server_usage_response import ServerUsageResponse
 from pidginhost_sdk.models.service import Service
 from pidginhost_sdk.models.service_company import ServiceCompany
+from pidginhost_sdk.models.service_hosting_status import ServiceHostingStatus
 from pidginhost_sdk.models.service_list import ServiceList
 from pidginhost_sdk.models.service_status_enum import ServiceStatusEnum
 from pidginhost_sdk.models.smtp_credential import SmtpCredential
@@ -440,6 +455,21 @@ from pidginhost_sdk.models.snapshot_create_request import SnapshotCreateRequest
 from pidginhost_sdk.models.snapshot_delete_queued import SnapshotDeleteQueued
 from pidginhost_sdk.models.snapshot_rollback_queued import SnapshotRollbackQueued
 from pidginhost_sdk.models.source_enum import SourceEnum
+from pidginhost_sdk.models.spa_enum import SpaEnum
+from pidginhost_sdk.models.static_api_error import StaticAPIError
+from pidginhost_sdk.models.static_deploy import StaticDeploy
+from pidginhost_sdk.models.static_deploy_error import StaticDeployError
+from pidginhost_sdk.models.static_hosting_status import StaticHostingStatus
+from pidginhost_sdk.models.static_inventory import StaticInventory
+from pidginhost_sdk.models.static_name import StaticName
+from pidginhost_sdk.models.static_name_list import StaticNameList
+from pidginhost_sdk.models.static_release import StaticRelease
+from pidginhost_sdk.models.static_release_list import StaticReleaseList
+from pidginhost_sdk.models.static_site import StaticSite
+from pidginhost_sdk.models.static_site_list import StaticSiteList
+from pidginhost_sdk.models.static_ticket import StaticTicket
+from pidginhost_sdk.models.static_token import StaticToken
+from pidginhost_sdk.models.static_token_list import StaticTokenList
 from pidginhost_sdk.models.stats_day import StatsDay
 from pidginhost_sdk.models.stats_totals import StatsTotals
 from pidginhost_sdk.models.storage_product import StorageProduct

@@ -28,7 +28,7 @@ class ConnectVMRequest(BaseModel):
     """
     ConnectVMRequest
     """ # noqa: E501
-    server: StrictInt = Field(description="VM resource PK or hostname")
+    server: StrictInt = Field(description="VM resource PK")
     __properties: ClassVar[List[str]] = ["server"]
 
     model_config = ConfigDict(

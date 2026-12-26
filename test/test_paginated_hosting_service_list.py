@@ -42,6 +42,15 @@ class TestPaginatedHostingServiceList(unittest.TestCase):
                 results = [
                     pidginhost_sdk.models.hosting_service.HostingService(
                         billing = null, 
+                        type = '', 
+                        panel = '', 
+                        operations = [
+                            ''
+                            ], 
+                        hosting = pidginhost_sdk.models.service_hosting_status.ServiceHostingStatus(
+                            state = '', 
+                            reason = '', 
+                            checked_at = '', ), 
                         id = 56, 
                         hostname = '', 
                         status = null, 
@@ -60,6 +69,15 @@ class TestPaginatedHostingServiceList(unittest.TestCase):
                 results = [
                     pidginhost_sdk.models.hosting_service.HostingService(
                         billing = null, 
+                        type = '', 
+                        panel = '', 
+                        operations = [
+                            ''
+                            ], 
+                        hosting = pidginhost_sdk.models.service_hosting_status.ServiceHostingStatus(
+                            state = '', 
+                            reason = '', 
+                            checked_at = '', ), 
                         id = 56, 
                         hostname = '', 
                         status = null, 

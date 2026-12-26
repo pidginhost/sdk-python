@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from pidginhost_sdk.models.threshold_type_enum import ThresholdTypeEnum
@@ -32,7 +32,7 @@ class LowBalanceSettingsRequest(BaseModel):
     """ # noqa: E501
     threshold_type: ThresholdTypeEnum
     threshold_amount: Optional[Annotated[str, Field(strict=True)]] = None
-    threshold_days: Optional[StrictInt] = None
+    threshold_days: Optional[Annotated[int, Field(le=90, strict=True, ge=1)]] = None
     __properties: ClassVar[List[str]] = ["threshold_type", "threshold_amount", "threshold_days"]
 
     @field_validator('threshold_amount', mode="before")

@@ -1,12 +1,16 @@
 # HostingService
 
-Read-only serializer for shared/cPanel hosting services.
+Read-only serializer for web and static hosting services.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **billing** | [**ResourceBilling**](ResourceBilling.md) |  | [readonly] 
+**type** | **str** |  | [readonly] 
+**panel** | **str** |  | [readonly] 
+**operations** | **List[str]** |  | [readonly] 
+**hosting** | [**ServiceHostingStatus**](ServiceHostingStatus.md) |  | [optional] 
 **id** | **int** |  | [readonly] 
 **hostname** | **str** |  | [readonly] 
 **status** | [**ServiceStatusEnum**](ServiceStatusEnum.md) |  | [readonly] 

@@ -30,7 +30,7 @@ class DomainCreate(BaseModel):
     DomainCreate
     """ # noqa: E501
     domain: Annotated[str, Field(strict=True, max_length=255)] = Field(description="Domain with tld, ex: example.com")
-    nameservers: Optional[Annotated[str, Field(strict=True, max_length=1200)]] = Field(default=None, description="List of 2-5 name-servers separated by comma.")
+    nameservers: Annotated[str, Field(strict=True, max_length=1200)] = Field(description="List of 2-5 name-servers separated by comma.")
     years: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = 1
     __properties: ClassVar[List[str]] = ["domain", "nameservers", "years"]
 

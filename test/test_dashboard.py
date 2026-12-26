@@ -73,6 +73,11 @@ class TestDashboard(unittest.TestCase):
                     hosting = [
                         pidginhost_sdk.models.hosting_service.HostingService(
                             billing = null, 
+                            type = '', 
+                            panel = '', 
+                            operations = [
+                                ''
+                                ], 
                             id = 56, 
                             hostname = '', 
                             status = null, 
@@ -129,6 +134,11 @@ class TestDashboard(unittest.TestCase):
                     hosting = [
                         pidginhost_sdk.models.hosting_service.HostingService(
                             billing = null, 
+                            type = '', 
+                            panel = '', 
+                            operations = [
+                                ''
+                                ], 
                             id = 56, 
                             hostname = '', 
                             status = null, 

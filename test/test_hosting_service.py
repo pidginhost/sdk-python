@@ -51,6 +51,15 @@ class TestHostingService(unittest.TestCase):
                     components = {
                         'key' : '-80728880015280217.09'
                         }, ),
+                type = '',
+                panel = '',
+                operations = [
+                    ''
+                    ],
+                hosting = pidginhost_sdk.models.service_hosting_status.ServiceHostingStatus(
+                    state = '', 
+                    reason = '', 
+                    checked_at = '', ),
                 id = 56,
                 hostname = '',
                 status = 'pending',
@@ -79,6 +88,11 @@ class TestHostingService(unittest.TestCase):
                     components = {
                         'key' : '-80728880015280217.09'
                         }, ),
+                type = '',
+                panel = '',
+                operations = [
+                    ''
+                    ],
                 id = 56,
                 hostname = '',
                 status = 'pending',

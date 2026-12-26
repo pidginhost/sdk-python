@@ -1,6 +1,6 @@
 # PatchedHTTPRouteRequest
 
-Serializer for HTTPRoute resources with automatic certificate issuance.
+New routes use HTTP by default. Omit enable_tls on updates to keep the current listener.
 
 ## Properties
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **backend_service_port** | **int** | Port of the backend Service | [optional] 
 **backend_namespace** | **str** | Namespace of the backend Service | [optional] [default to 'default']
 **path_prefix** | **str** | Path prefix to match (default: /) | [optional] [default to '/']
-**enable_tls** | **bool** | Enable TLS termination with automatic certificate issuance | [optional] [default to True]
+**enable_tls** | **bool** | Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows. | [optional] 
 
 ## Example
 

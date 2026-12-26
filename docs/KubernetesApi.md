@@ -1030,9 +1030,10 @@ Name | Type | Description  | Notes
 # **kubernetes_clusters_httproutes_destroy**
 > kubernetes_clusters_httproutes_destroy(cluster_id, id)
 
-ViewSet for managing HTTPRoute resources.
+Manage HTTP routes through the Gateway.
 
-HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+New routes use HTTP by default. To use HTTPS, first add a listener
+named https with your own certificate, then set enable_tls to true.
 
 ### Example
 
@@ -1114,9 +1115,10 @@ void (empty response body)
 # **kubernetes_clusters_httproutes_list**
 > PaginatedHTTPRouteList kubernetes_clusters_httproutes_list(cluster_id, page=page)
 
-ViewSet for managing HTTPRoute resources.
+Manage HTTP routes through the Gateway.
 
-HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+New routes use HTTP by default. To use HTTPS, first add a listener
+named https with your own certificate, then set enable_tls to true.
 
 ### Example
 
@@ -1289,9 +1291,10 @@ Name | Type | Description  | Notes
 # **kubernetes_clusters_httproutes_retrieve**
 > HTTPRoute kubernetes_clusters_httproutes_retrieve(cluster_id, id)
 
-ViewSet for managing HTTPRoute resources.
+Manage HTTP routes through the Gateway.
 
-HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+New routes use HTTP by default. To use HTTPS, first add a listener
+named https with your own certificate, then set enable_tls to true.
 
 ### Example
 
@@ -1623,6 +1626,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**400** |  |  -  |
+**503** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1705,6 +1710,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**400** |  |  -  |
+**503** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

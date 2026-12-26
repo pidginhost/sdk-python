@@ -49,6 +49,7 @@ class TestAddress(unittest.TestCase):
             return Address(
                 id = 56,
                 country = 'AF',
+                address = '',
         )
         """
 

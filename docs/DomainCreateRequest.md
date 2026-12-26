@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **domain** | **str** | Domain with tld, ex: example.com | 
-**nameservers** | **str** | List of 2-5 name-servers separated by comma. | [optional] 
+**nameservers** | **str** | List of 2-5 name-servers separated by comma. | 
 **years** | **int** |  | [optional] [default to 1]
 
 ## Example

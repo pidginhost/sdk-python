@@ -784,6 +784,12 @@ class TestCloudApi(unittest.TestCase):
         """
         pass
 
+    def test_cloud_servers_modify_generation_create(self) -> None:
+        """Test case for cloud_servers_modify_generation_create
+
+        """
+        pass
+
     def test_cloud_servers_modify_package_create(self) -> None:
         """Test case for cloud_servers_modify_package_create
 

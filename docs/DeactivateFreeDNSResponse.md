@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | **str** |  | 
+**warning** | **str** |  | [optional] 
 
 ## Example
 

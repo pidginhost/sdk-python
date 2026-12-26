@@ -36,7 +36,8 @@ class TestDeactivateFreeDNSResponse(unittest.TestCase):
         model = DeactivateFreeDNSResponse()
         if include_optional:
             return DeactivateFreeDNSResponse(
-                message = ''
+                message = '',
+                warning = ''
             )
         else:
             return DeactivateFreeDNSResponse(

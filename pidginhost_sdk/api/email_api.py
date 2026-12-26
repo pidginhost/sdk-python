@@ -11326,6 +11326,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SuppressionEntry",
             '201': "SuppressionEntry",
         }
         response_data = self.api_client.call_api(
@@ -11397,6 +11398,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SuppressionEntry",
             '201': "SuppressionEntry",
         }
         response_data = self.api_client.call_api(
@@ -11468,6 +11470,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SuppressionEntry",
             '201': "SuppressionEntry",
         }
         response_data = self.api_client.call_api(
@@ -12947,6 +12950,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SuppressionEntry",
             '201': "SuppressionEntry",
         }
         response_data = self.api_client.call_api(
@@ -13014,6 +13018,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SuppressionEntry",
             '201': "SuppressionEntry",
         }
         response_data = self.api_client.call_api(
@@ -13081,6 +13086,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SuppressionEntry",
             '201': "SuppressionEntry",
         }
         response_data = self.api_client.call_api(

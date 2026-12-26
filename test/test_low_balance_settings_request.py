@@ -38,7 +38,7 @@ class TestLowBalanceSettingsRequest(unittest.TestCase):
             return LowBalanceSettingsRequest(
                 threshold_type = 'disabled',
                 threshold_amount = '-80728880',
-                threshold_days = 56
+                threshold_days = 1
             )
         else:
             return LowBalanceSettingsRequest(

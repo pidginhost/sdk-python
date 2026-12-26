@@ -45,6 +45,114 @@ class TestHostingApi(unittest.TestCase):
         """
         pass
 
+    def test_hosting_hosting_sites_create(self) -> None:
+        """Test case for hosting_hosting_sites_create
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_deploys_create(self) -> None:
+        """Test case for hosting_hosting_sites_deploys_create
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_deploys_retrieve(self) -> None:
+        """Test case for hosting_hosting_sites_deploys_retrieve
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_destroy(self) -> None:
+        """Test case for hosting_hosting_sites_destroy
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_inventory_create(self) -> None:
+        """Test case for hosting_hosting_sites_inventory_create
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_list(self) -> None:
+        """Test case for hosting_hosting_sites_list
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_names_create(self) -> None:
+        """Test case for hosting_hosting_sites_names_create
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_names_destroy(self) -> None:
+        """Test case for hosting_hosting_sites_names_destroy
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_names_list(self) -> None:
+        """Test case for hosting_hosting_sites_names_list
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_names_prove_create(self) -> None:
+        """Test case for hosting_hosting_sites_names_prove_create
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_partial_update(self) -> None:
+        """Test case for hosting_hosting_sites_partial_update
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_releases_activate_create(self) -> None:
+        """Test case for hosting_hosting_sites_releases_activate_create
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_releases_destroy(self) -> None:
+        """Test case for hosting_hosting_sites_releases_destroy
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_releases_list(self) -> None:
+        """Test case for hosting_hosting_sites_releases_list
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_retrieve(self) -> None:
+        """Test case for hosting_hosting_sites_retrieve
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_tokens_create(self) -> None:
+        """Test case for hosting_hosting_sites_tokens_create
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_tokens_destroy(self) -> None:
+        """Test case for hosting_hosting_sites_tokens_destroy
+
+        """
+        pass
+
+    def test_hosting_hosting_sites_tokens_list(self) -> None:
+        """Test case for hosting_hosting_sites_tokens_list
+
+        """
+        pass
+
     def test_hosting_hosting_upgrade_options_retrieve(self) -> None:
         """Test case for hosting_hosting_upgrade_options_retrieve
 

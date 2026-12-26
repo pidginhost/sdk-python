@@ -35,7 +35,7 @@ class Address(BaseModel):
     city: Optional[Annotated[str, Field(strict=True, max_length=100)]] = None
     region: Optional[Annotated[str, Field(strict=True, max_length=100)]] = None
     zipcode: Optional[Annotated[str, Field(strict=True, max_length=100)]] = None
-    address: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    address: Annotated[str, Field(strict=True, max_length=100)]
     region_fk: Optional[StrictInt] = None
     locality_fk: Optional[StrictInt] = None
     __properties: ClassVar[List[str]] = ["id", "country", "city", "region", "zipcode", "address", "region_fk", "locality_fk"]

@@ -369,6 +369,7 @@ class DedicatedApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PowerActionResponse",
+            '409': "DedicatedBusy",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -440,6 +441,7 @@ class DedicatedApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PowerActionResponse",
+            '409': "DedicatedBusy",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -511,6 +513,7 @@ class DedicatedApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PowerActionResponse",
+            '409': "DedicatedBusy",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -949,6 +952,7 @@ class DedicatedApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ReinstallResponse",
+            '409': "DedicatedBusy",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1020,6 +1024,7 @@ class DedicatedApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ReinstallResponse",
+            '409': "DedicatedBusy",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1091,6 +1096,7 @@ class DedicatedApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ReinstallResponse",
+            '409': "DedicatedBusy",
         }
         response_data = self.api_client.call_api(
             *_param,

@@ -43,6 +43,7 @@ class TestDomainCreate(unittest.TestCase):
         else:
             return DomainCreate(
                 domain = '',
+                nameservers = '',
         )
         """
 

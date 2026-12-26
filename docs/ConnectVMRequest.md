@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**server** | **int** | VM resource PK or hostname | 
+**server** | **int** | VM resource PK | 
 
 ## Example
 

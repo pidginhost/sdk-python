@@ -32,7 +32,7 @@ class ServerAddRequest(BaseModel):
     """ # noqa: E501
     image: Annotated[str, Field(min_length=1, strict=True)] = Field(description="ID or slug")
     package: Annotated[str, Field(min_length=1, strict=True)] = Field(description="ID or slug")
-    hostname: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=253)]] = None
+    hostname: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None
     project: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None
     password: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=50)]] = None
     ssh_pub_key: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=3000)]] = Field(default=None, description="New SSH key")

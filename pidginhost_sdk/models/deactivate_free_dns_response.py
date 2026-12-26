@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,8 @@ class DeactivateFreeDNSResponse(BaseModel):
     DeactivateFreeDNSResponse
     """ # noqa: E501
     message: StrictStr
-    __properties: ClassVar[List[str]] = ["message"]
+    warning: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["message", "warning"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,7 +83,8 @@ class DeactivateFreeDNSResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "message": obj.get("message")
+            "message": obj.get("message"),
+            "warning": obj.get("warning")
         })
         return _obj
 

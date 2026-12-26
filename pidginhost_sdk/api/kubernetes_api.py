@@ -3164,7 +3164,7 @@ class KubernetesApi:
     ) -> None:
         """kubernetes_clusters_httproutes_destroy
 
-        ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+        Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -3235,7 +3235,7 @@ class KubernetesApi:
     ) -> ApiResponse[None]:
         """kubernetes_clusters_httproutes_destroy
 
-        ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+        Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -3306,7 +3306,7 @@ class KubernetesApi:
     ) -> RESTResponseType:
         """kubernetes_clusters_httproutes_destroy
 
-        ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+        Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -3434,7 +3434,7 @@ class KubernetesApi:
     ) -> PaginatedHTTPRouteList:
         """kubernetes_clusters_httproutes_list
 
-        ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+        Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -3505,7 +3505,7 @@ class KubernetesApi:
     ) -> ApiResponse[PaginatedHTTPRouteList]:
         """kubernetes_clusters_httproutes_list
 
-        ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+        Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -3576,7 +3576,7 @@ class KubernetesApi:
     ) -> RESTResponseType:
         """kubernetes_clusters_httproutes_list
 
-        ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+        Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -4018,7 +4018,7 @@ class KubernetesApi:
     ) -> HTTPRoute:
         """kubernetes_clusters_httproutes_retrieve
 
-        ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+        Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -4089,7 +4089,7 @@ class KubernetesApi:
     ) -> ApiResponse[HTTPRoute]:
         """kubernetes_clusters_httproutes_retrieve
 
-        ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+        Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -4160,7 +4160,7 @@ class KubernetesApi:
     ) -> RESTResponseType:
         """kubernetes_clusters_httproutes_retrieve
 
-        ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+        Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -4897,6 +4897,8 @@ class KubernetesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
+            '400': "str",
+            '503': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4964,6 +4966,8 @@ class KubernetesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
+            '400': "str",
+            '503': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5031,6 +5035,8 @@ class KubernetesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
+            '400': "str",
+            '503': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5159,6 +5165,8 @@ class KubernetesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
+            '400': "str",
+            '503': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5226,6 +5234,8 @@ class KubernetesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
+            '400': "str",
+            '503': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5293,6 +5303,8 @@ class KubernetesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
+            '400': "str",
+            '503': "str",
         }
         response_data = self.api_client.call_api(
             *_param,

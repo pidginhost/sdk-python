@@ -55,6 +55,7 @@ class TestPaginatedCompanyList(unittest.TestCase):
                             city = '', 
                             region = '', 
                             zipcode = '', 
+                            address = '', 
                             region_fk = 56, 
                             locality_fk = 56, ), )
                     ]
@@ -78,6 +79,7 @@ class TestPaginatedCompanyList(unittest.TestCase):
                             city = '', 
                             region = '', 
                             zipcode = '', 
+                            address = '', 
                             region_fk = 56, 
                             locality_fk = 56, ), )
                     ],

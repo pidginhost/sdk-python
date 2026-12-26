@@ -48,7 +48,7 @@ class TestCompanyRequest(unittest.TestCase):
                     city = '', 
                     region = '', 
                     zipcode = '', 
-                    address = '', 
+                    address = '0', 
                     region_fk = 56, 
                     locality_fk = 56, )
             )
