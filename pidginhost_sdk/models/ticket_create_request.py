@@ -18,8 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBytes, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Tuple, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from pidginhost_sdk.models.ticket_create_priority_enum import TicketCreatePriorityEnum
 from typing import Optional, Set
@@ -35,8 +35,7 @@ class TicketCreateRequest(BaseModel):
     priority: Optional[TicketCreatePriorityEnum] = None
     service_id: Optional[StrictInt] = None
     message: Annotated[str, Field(min_length=1, strict=True)]
-    attachment: Optional[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]] = None
-    __properties: ClassVar[List[str]] = ["subject", "department", "priority", "service_id", "message", "attachment"]
+    __properties: ClassVar[List[str]] = ["subject", "department", "priority", "service_id", "message"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,8 +97,7 @@ class TicketCreateRequest(BaseModel):
             "department": obj.get("department"),
             "priority": obj.get("priority"),
             "service_id": obj.get("service_id"),
-            "message": obj.get("message"),
-            "attachment": obj.get("attachment")
+            "message": obj.get("message")
         })
         return _obj
 

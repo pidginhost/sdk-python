@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictInt, StrictStr, field_validator
-from typing import List, Optional
+from typing import Dict, List, Optional
 from typing_extensions import Annotated
 from pidginhost_sdk.models.activity_log_response import ActivityLogResponse
 from pidginhost_sdk.models.add_server_response import AddServerResponse
@@ -76,6 +76,7 @@ from pidginhost_sdk.models.gateway_reenroll_request import GatewayReenrollReques
 from pidginhost_sdk.models.gateway_route import GatewayRoute
 from pidginhost_sdk.models.gateway_route_write_request import GatewayRouteWriteRequest
 from pidginhost_sdk.models.gateway_status import GatewayStatus
+from pidginhost_sdk.models.generation_package import GenerationPackage
 from pidginhost_sdk.models.hardware_generation import HardwareGeneration
 from pidginhost_sdk.models.iso_boot_request import IsoBootRequest
 from pidginhost_sdk.models.os_image import OSImage
@@ -31623,10 +31624,10 @@ class CloudApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ServerProduct:
+    ) -> Dict[str, List[GenerationPackage]]:
         """cloud_server_packages_by_generation_retrieve
 
-        List of available server products
+        List the packages of every hardware generation with their prices, keyed by generation slug.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -31658,7 +31659,7 @@ class CloudApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ServerProduct",
+            '200': "Dict[str, List[GenerationPackage]]",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -31686,10 +31687,10 @@ class CloudApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[ServerProduct]:
+    ) -> ApiResponse[Dict[str, List[GenerationPackage]]]:
         """cloud_server_packages_by_generation_retrieve
 
-        List of available server products
+        List the packages of every hardware generation with their prices, keyed by generation slug.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -31721,7 +31722,7 @@ class CloudApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ServerProduct",
+            '200': "Dict[str, List[GenerationPackage]]",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -31752,7 +31753,7 @@ class CloudApi:
     ) -> RESTResponseType:
         """cloud_server_packages_by_generation_retrieve
 
-        List of available server products
+        List the packages of every hardware generation with their prices, keyed by generation slug.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -31784,7 +31785,7 @@ class CloudApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ServerProduct",
+            '200': "Dict[str, List[GenerationPackage]]",
         }
         response_data = self.api_client.call_api(
             *_param,

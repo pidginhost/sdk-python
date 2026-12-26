@@ -18,20 +18,18 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, StrictBool
 from typing import Any, ClassVar, Dict, List
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class TransferRoDomain(BaseModel):
+class TransferRoDomainResponse(BaseModel):
     """
-    TransferRoDomain
+    TransferRoDomainResponse
     """ # noqa: E501
-    domain: Annotated[str, Field(strict=True, max_length=255)] = Field(description="Domain with tld, ex: example.com")
-    auth_code: Annotated[str, Field(strict=True, max_length=255)] = Field(description="Auth code")
-    __properties: ClassVar[List[str]] = ["domain", "auth_code"]
+    success: StrictBool
+    __properties: ClassVar[List[str]] = ["success"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -51,7 +49,7 @@ class TransferRoDomain(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of TransferRoDomain from a JSON string"""
+        """Create an instance of TransferRoDomainResponse from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -76,7 +74,7 @@ class TransferRoDomain(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of TransferRoDomain from a dict"""
+        """Create an instance of TransferRoDomainResponse from a dict"""
         if obj is None:
             return None
 
@@ -84,8 +82,7 @@ class TransferRoDomain(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "domain": obj.get("domain"),
-            "auth_code": obj.get("auth_code")
+            "success": obj.get("success")
         })
         return _obj
 

@@ -2190,7 +2190,7 @@ class BillingApi:
     ) -> bytes:
         """billing_invoices_pdf_retrieve
 
-        Download invoice PDF. Use ?type=proforma or ?type=fiscal.
+        Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
 
         :param id: (required)
         :type id: str
@@ -2257,7 +2257,7 @@ class BillingApi:
     ) -> ApiResponse[bytes]:
         """billing_invoices_pdf_retrieve
 
-        Download invoice PDF. Use ?type=proforma or ?type=fiscal.
+        Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
 
         :param id: (required)
         :type id: str
@@ -2324,7 +2324,7 @@ class BillingApi:
     ) -> RESTResponseType:
         """billing_invoices_pdf_retrieve
 
-        Download invoice PDF. Use ?type=proforma or ?type=fiscal.
+        Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
 
         :param id: (required)
         :type id: str

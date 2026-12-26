@@ -40,8 +40,7 @@ class TestTicketCreateRequest(unittest.TestCase):
                 department = 56,
                 priority = 'low',
                 service_id = 56,
-                message = '0',
-                attachment = bytes(b'blah')
+                message = '0'
             )
         else:
             return TicketCreateRequest(

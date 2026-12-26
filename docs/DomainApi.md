@@ -964,7 +964,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **domain_domain_renew_create**
-> RenewDomain domain_domain_renew_create(domain, renew_domain_request)
+> RenewDomainResponse domain_domain_renew_create(domain, renew_domain_request)
 
 Manage your domains
 
@@ -975,8 +975,8 @@ Manage your domains
 
 ```python
 import pidginhost_sdk
-from pidginhost_sdk.models.renew_domain import RenewDomain
 from pidginhost_sdk.models.renew_domain_request import RenewDomainRequest
+from pidginhost_sdk.models.renew_domain_response import RenewDomainResponse
 from pidginhost_sdk.rest import ApiException
 from pprint import pprint
 
@@ -1030,7 +1030,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**RenewDomain**](RenewDomain.md)
+[**RenewDomainResponse**](RenewDomainResponse.md)
 
 ### Authorization
 
@@ -1133,7 +1133,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **domain_domain_transfer_ro_domain_create**
-> TransferRoDomain domain_domain_transfer_ro_domain_create(transfer_ro_domain_request)
+> TransferRoDomainResponse domain_domain_transfer_ro_domain_create(transfer_ro_domain_request)
 
 Manage your domains
 
@@ -1144,8 +1144,8 @@ Manage your domains
 
 ```python
 import pidginhost_sdk
-from pidginhost_sdk.models.transfer_ro_domain import TransferRoDomain
 from pidginhost_sdk.models.transfer_ro_domain_request import TransferRoDomainRequest
+from pidginhost_sdk.models.transfer_ro_domain_response import TransferRoDomainResponse
 from pidginhost_sdk.rest import ApiException
 from pprint import pprint
 
@@ -1197,7 +1197,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**TransferRoDomain**](TransferRoDomain.md)
+[**TransferRoDomainResponse**](TransferRoDomainResponse.md)
 
 ### Authorization
 

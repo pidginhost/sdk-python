@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **priority** | [**TicketCreatePriorityEnum**](TicketCreatePriorityEnum.md) |  | [optional] 
 **service_id** | **int** |  | [optional] 
 **message** | **str** |  | 
-**attachment** | **bytes** |  | [optional] 
 
 ## Example
 

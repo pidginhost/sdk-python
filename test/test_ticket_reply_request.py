@@ -36,8 +36,7 @@ class TestTicketReplyRequest(unittest.TestCase):
         model = TicketReplyRequest()
         if include_optional:
             return TicketReplyRequest(
-                message = '0',
-                attachment = bytes(b'blah')
+                message = '0'
             )
         else:
             return TicketReplyRequest(

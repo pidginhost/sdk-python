@@ -38,7 +38,7 @@ class DNSRecordCreateRequest(BaseModel):
     exchange: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Mail exchange host (MX).")
     preference: Optional[StrictInt] = Field(default=None, description="MX preference / priority.")
     txtdata: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="TXT record data.")
-    unencoded: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Unencoded TXT value.")
+    unencoded: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="1 when txtdata is plain text, 0 when it is already in zone file format (TXT).")
     target: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="SRV target host.")
     priority: Optional[StrictInt] = Field(default=None, description="SRV priority.")
     weight: Optional[StrictInt] = Field(default=None, description="SRV weight.")

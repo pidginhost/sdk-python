@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.20.0"
+__version__ = "0.21.0"
 
 # Define package exports
 __all__ = [
@@ -248,6 +248,7 @@ __all__ = [
     "GatewayRouteWriteRequest",
     "GatewayStateEnum",
     "GatewayStatus",
+    "GenerationPackage",
     "HTTPRoute",
     "HTTPRouteRequest",
     "HardwareGeneration",
@@ -286,6 +287,7 @@ __all__ = [
     "LBReimageStart",
     "LBReimageStarted",
     "LBReimageStatus",
+    "LBUpgradeConflictResponse",
     "LBUpgradeDispatchResponse",
     "LBUpgradePlanResponse",
     "LBUpgradeRequest",
@@ -420,8 +422,8 @@ __all__ = [
     "ReinstallRequest",
     "ReinstallResponse",
     "RemoveServerResponse",
-    "RenewDomain",
     "RenewDomainRequest",
+    "RenewDomainResponse",
     "RescueEnterQueued",
     "RescueExitQueued",
     "ResourceBilling",
@@ -526,8 +528,8 @@ __all__ = [
     "ToggleCloudVMAccessRequest",
     "ToggleCloudVMAccessResponse",
     "ToggleInboundRequest",
-    "TransferRoDomain",
     "TransferRoDomainRequest",
+    "TransferRoDomainResponse",
     "UDPRoute",
     "UDPRouteRequest",
     "VersionEnum",
@@ -771,6 +773,7 @@ from pidginhost_sdk.models.gateway_route_outcome import GatewayRouteOutcome as G
 from pidginhost_sdk.models.gateway_route_write_request import GatewayRouteWriteRequest as GatewayRouteWriteRequest
 from pidginhost_sdk.models.gateway_state_enum import GatewayStateEnum as GatewayStateEnum
 from pidginhost_sdk.models.gateway_status import GatewayStatus as GatewayStatus
+from pidginhost_sdk.models.generation_package import GenerationPackage as GenerationPackage
 from pidginhost_sdk.models.http_route import HTTPRoute as HTTPRoute
 from pidginhost_sdk.models.http_route_request import HTTPRouteRequest as HTTPRouteRequest
 from pidginhost_sdk.models.hardware_generation import HardwareGeneration as HardwareGeneration
@@ -809,6 +812,7 @@ from pidginhost_sdk.models.lb_reimage_request import LBReimageRequest as LBReima
 from pidginhost_sdk.models.lb_reimage_start import LBReimageStart as LBReimageStart
 from pidginhost_sdk.models.lb_reimage_started import LBReimageStarted as LBReimageStarted
 from pidginhost_sdk.models.lb_reimage_status import LBReimageStatus as LBReimageStatus
+from pidginhost_sdk.models.lb_upgrade_conflict_response import LBUpgradeConflictResponse as LBUpgradeConflictResponse
 from pidginhost_sdk.models.lb_upgrade_dispatch_response import LBUpgradeDispatchResponse as LBUpgradeDispatchResponse
 from pidginhost_sdk.models.lb_upgrade_plan_response import LBUpgradePlanResponse as LBUpgradePlanResponse
 from pidginhost_sdk.models.lb_upgrade_request import LBUpgradeRequest as LBUpgradeRequest
@@ -943,8 +947,8 @@ from pidginhost_sdk.models.refusal_enum import RefusalEnum as RefusalEnum
 from pidginhost_sdk.models.reinstall_request import ReinstallRequest as ReinstallRequest
 from pidginhost_sdk.models.reinstall_response import ReinstallResponse as ReinstallResponse
 from pidginhost_sdk.models.remove_server_response import RemoveServerResponse as RemoveServerResponse
-from pidginhost_sdk.models.renew_domain import RenewDomain as RenewDomain
 from pidginhost_sdk.models.renew_domain_request import RenewDomainRequest as RenewDomainRequest
+from pidginhost_sdk.models.renew_domain_response import RenewDomainResponse as RenewDomainResponse
 from pidginhost_sdk.models.rescue_enter_queued import RescueEnterQueued as RescueEnterQueued
 from pidginhost_sdk.models.rescue_exit_queued import RescueExitQueued as RescueExitQueued
 from pidginhost_sdk.models.resource_billing import ResourceBilling as ResourceBilling
@@ -1049,8 +1053,8 @@ from pidginhost_sdk.models.toggle_auto_payment_response import ToggleAutoPayment
 from pidginhost_sdk.models.toggle_cloud_vm_access_request import ToggleCloudVMAccessRequest as ToggleCloudVMAccessRequest
 from pidginhost_sdk.models.toggle_cloud_vm_access_response import ToggleCloudVMAccessResponse as ToggleCloudVMAccessResponse
 from pidginhost_sdk.models.toggle_inbound_request import ToggleInboundRequest as ToggleInboundRequest
-from pidginhost_sdk.models.transfer_ro_domain import TransferRoDomain as TransferRoDomain
 from pidginhost_sdk.models.transfer_ro_domain_request import TransferRoDomainRequest as TransferRoDomainRequest
+from pidginhost_sdk.models.transfer_ro_domain_response import TransferRoDomainResponse as TransferRoDomainResponse
 from pidginhost_sdk.models.udp_route import UDPRoute as UDPRoute
 from pidginhost_sdk.models.udp_route_request import UDPRouteRequest as UDPRouteRequest
 from pidginhost_sdk.models.version_enum import VersionEnum as VersionEnum

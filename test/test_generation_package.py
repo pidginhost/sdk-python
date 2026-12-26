@@ -15,10 +15,10 @@
 
 import unittest
 
-from pidginhost_sdk.models.transfer_ro_domain import TransferRoDomain
+from pidginhost_sdk.models.generation_package import GenerationPackage
 
-class TestTransferRoDomain(unittest.TestCase):
-    """TransferRoDomain unit test stubs"""
+class TestGenerationPackage(unittest.TestCase):
+    """GenerationPackage unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,28 +26,42 @@ class TestTransferRoDomain(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> TransferRoDomain:
-        """Test TransferRoDomain
+    def make_instance(self, include_optional) -> GenerationPackage:
+        """Test GenerationPackage
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `TransferRoDomain`
+        # uncomment below to create an instance of `GenerationPackage`
         """
-        model = TransferRoDomain()
+        model = GenerationPackage()
         if include_optional:
-            return TransferRoDomain(
-                domain = '',
-                auth_code = ''
+            return GenerationPackage(
+                id = 56,
+                slug = '',
+                name = '',
+                cpu = 56,
+                ram = 56,
+                disk_size = 56,
+                traffic = 56,
+                price = '-8072',
+                price_per_hour = '-8072888'
             )
         else:
-            return TransferRoDomain(
-                domain = '',
-                auth_code = '',
+            return GenerationPackage(
+                id = 56,
+                slug = '',
+                name = '',
+                cpu = 56,
+                ram = 56,
+                disk_size = 56,
+                traffic = 56,
+                price = '-8072',
+                price_per_hour = '-8072888',
         )
         """
 
-    def testTransferRoDomain(self):
-        """Test TransferRoDomain"""
+    def testGenerationPackage(self):
+        """Test GenerationPackage"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

@@ -40,12 +40,12 @@ from pidginhost_sdk.models.paginated_domain_registrant_list import PaginatedDoma
 from pidginhost_sdk.models.paginated_tld_list import PaginatedTLDList
 from pidginhost_sdk.models.patched_domain_registrant_request import PatchedDomainRegistrantRequest
 from pidginhost_sdk.models.patched_domain_request import PatchedDomainRequest
-from pidginhost_sdk.models.renew_domain import RenewDomain
 from pidginhost_sdk.models.renew_domain_request import RenewDomainRequest
+from pidginhost_sdk.models.renew_domain_response import RenewDomainResponse
 from pidginhost_sdk.models.tld import TLD
 from pidginhost_sdk.models.tld_catalog import TLDCatalog
-from pidginhost_sdk.models.transfer_ro_domain import TransferRoDomain
 from pidginhost_sdk.models.transfer_ro_domain_request import TransferRoDomainRequest
+from pidginhost_sdk.models.transfer_ro_domain_response import TransferRoDomainResponse
 
 from pidginhost_sdk.api_client import ApiClient, RequestSerialized
 from pidginhost_sdk.api_response import ApiResponse
@@ -3148,7 +3148,7 @@ class DomainApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RenewDomain:
+    ) -> RenewDomainResponse:
         """domain_domain_renew_create
 
         Manage your domains
@@ -3189,7 +3189,7 @@ class DomainApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "RenewDomain",
+            '200': "RenewDomainResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3219,7 +3219,7 @@ class DomainApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[RenewDomain]:
+    ) -> ApiResponse[RenewDomainResponse]:
         """domain_domain_renew_create
 
         Manage your domains
@@ -3260,7 +3260,7 @@ class DomainApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "RenewDomain",
+            '200': "RenewDomainResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3331,7 +3331,7 @@ class DomainApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "RenewDomain",
+            '200': "RenewDomainResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3699,7 +3699,7 @@ class DomainApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TransferRoDomain:
+    ) -> TransferRoDomainResponse:
         """domain_domain_transfer_ro_domain_create
 
         Manage your domains
@@ -3737,7 +3737,7 @@ class DomainApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TransferRoDomain",
+            '200': "TransferRoDomainResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3766,7 +3766,7 @@ class DomainApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TransferRoDomain]:
+    ) -> ApiResponse[TransferRoDomainResponse]:
         """domain_domain_transfer_ro_domain_create
 
         Manage your domains
@@ -3804,7 +3804,7 @@ class DomainApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TransferRoDomain",
+            '200': "TransferRoDomainResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3871,7 +3871,7 @@ class DomainApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TransferRoDomain",
+            '200': "TransferRoDomainResponse",
         }
         response_data = self.api_client.call_api(
             *_param,

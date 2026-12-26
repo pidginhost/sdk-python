@@ -689,7 +689,7 @@ Name | Type | Description  | Notes
 # **billing_invoices_pdf_retrieve**
 > bytes billing_invoices_pdf_retrieve(id)
 
-Download invoice PDF. Use ?type=proforma or ?type=fiscal.
+Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
 
 ### Example
 

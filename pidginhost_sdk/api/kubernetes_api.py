@@ -20120,6 +20120,7 @@ class KubernetesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LBUpgradePlanResponse",
             '202': "LBUpgradeDispatchResponse",
+            '409': "LBUpgradeConflictResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -20192,6 +20193,7 @@ class KubernetesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LBUpgradePlanResponse",
             '202': "LBUpgradeDispatchResponse",
+            '409': "LBUpgradeConflictResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -20264,6 +20266,7 @@ class KubernetesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LBUpgradePlanResponse",
             '202': "LBUpgradeDispatchResponse",
+            '409': "LBUpgradeConflictResponse",
         }
         response_data = self.api_client.call_api(
             *_param,

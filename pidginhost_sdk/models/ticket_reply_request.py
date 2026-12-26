@@ -18,8 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBytes, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Tuple, Union
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,8 +30,7 @@ class TicketReplyRequest(BaseModel):
     TicketReplyRequest
     """ # noqa: E501
     message: Annotated[str, Field(min_length=1, strict=True)]
-    attachment: Optional[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]] = None
-    __properties: ClassVar[List[str]] = ["message", "attachment"]
+    __properties: ClassVar[List[str]] = ["message"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,8 +83,7 @@ class TicketReplyRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "message": obj.get("message"),
-            "attachment": obj.get("attachment")
+            "message": obj.get("message")
         })
         return _obj
 

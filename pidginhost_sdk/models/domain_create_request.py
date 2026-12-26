@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from pidginhost_sdk.models.domain_registrant_request import DomainRegistrantRequest
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +33,11 @@ class DomainCreateRequest(BaseModel):
     domain: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="Domain with tld, ex: example.com")
     nameservers: Annotated[str, Field(strict=True, max_length=1200)] = Field(description="List of 2-5 name-servers separated by comma.")
     years: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = 1
-    __properties: ClassVar[List[str]] = ["domain", "nameservers", "years"]
+    contact: DomainRegistrantRequest
+    technical: DomainRegistrantRequest
+    admin: DomainRegistrantRequest
+    billing: DomainRegistrantRequest
+    __properties: ClassVar[List[str]] = ["domain", "nameservers", "years", "contact", "technical", "admin", "billing"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,6 +78,18 @@ class DomainCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of contact
+        if self.contact:
+            _dict['contact'] = self.contact.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of technical
+        if self.technical:
+            _dict['technical'] = self.technical.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of admin
+        if self.admin:
+            _dict['admin'] = self.admin.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of billing
+        if self.billing:
+            _dict['billing'] = self.billing.to_dict()
         return _dict
 
     @classmethod
@@ -87,7 +104,11 @@ class DomainCreateRequest(BaseModel):
         _obj = cls.model_validate({
             "domain": obj.get("domain"),
             "nameservers": obj.get("nameservers"),
-            "years": obj.get("years") if obj.get("years") is not None else 1
+            "years": obj.get("years") if obj.get("years") is not None else 1,
+            "contact": DomainRegistrantRequest.from_dict(obj["contact"]) if obj.get("contact") is not None else None,
+            "technical": DomainRegistrantRequest.from_dict(obj["technical"]) if obj.get("technical") is not None else None,
+            "admin": DomainRegistrantRequest.from_dict(obj["admin"]) if obj.get("admin") is not None else None,
+            "billing": DomainRegistrantRequest.from_dict(obj["billing"]) if obj.get("billing") is not None else None
         })
         return _obj
 

@@ -9908,9 +9908,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **cloud_server_packages_by_generation_retrieve**
-> ServerProduct cloud_server_packages_by_generation_retrieve()
+> Dict[str, List[GenerationPackage]] cloud_server_packages_by_generation_retrieve()
 
-List of available server products
+List the packages of every hardware generation with their prices, keyed by generation slug.
 
 ### Example
 
@@ -9919,7 +9919,7 @@ List of available server products
 
 ```python
 import pidginhost_sdk
-from pidginhost_sdk.models.server_product import ServerProduct
+from pidginhost_sdk.models.generation_package import GenerationPackage
 from pidginhost_sdk.rest import ApiException
 from pprint import pprint
 
@@ -9967,7 +9967,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**ServerProduct**](ServerProduct.md)
+**Dict[str, List[GenerationPackage]]**
 
 ### Authorization
 
