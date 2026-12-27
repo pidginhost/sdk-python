@@ -5,6 +5,21 @@ All notable changes to the PidginHost Python SDK are documented here.
 This SDK is auto-generated from the [PidginHost API schema](https://www.pidginhost.com/api/schema/).
 Version bumps reflect schema changes, not hand-written code changes.
 
+## v0.22.0
+
+### Added
+
+- `support_tickets_create` and `support_tickets_reply_create` send a file with
+  `attachment`, a path or a `(name, bytes)` pair.
+- `OperationEnum` has `refund_hold` and `refund_release`, the funds log entries
+  of a card refund.
+
+### Changed
+
+- **Breaking.** Both ticket calls take each field on its own, such as
+  `support_tickets_create(subject, department, message)`. They no longer take
+  `TicketCreateRequest` or `TicketReplyRequest`.
+
 ## v0.21.0
 
 ### Added

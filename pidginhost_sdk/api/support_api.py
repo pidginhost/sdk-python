@@ -17,15 +17,14 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBytes, StrictInt, StrictStr, field_validator
-from typing import List, Optional, Tuple, Union
+from typing import Any, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from pidginhost_sdk.models.department import Department
 from pidginhost_sdk.models.paginated_ticket_list_list import PaginatedTicketListList
 from pidginhost_sdk.models.ticket_close_response import TicketCloseResponse
-from pidginhost_sdk.models.ticket_create_request import TicketCreateRequest
+from pidginhost_sdk.models.ticket_create_priority_enum import TicketCreatePriorityEnum
 from pidginhost_sdk.models.ticket_detail import TicketDetail
 from pidginhost_sdk.models.ticket_reopen_response import TicketReopenResponse
-from pidginhost_sdk.models.ticket_reply_request import TicketReplyRequest
 from pidginhost_sdk.models.ticket_reply_response import TicketReplyResponse
 
 from pidginhost_sdk.api_client import ApiClient, RequestSerialized
@@ -558,7 +557,12 @@ class SupportApi:
     @validate_call
     def support_tickets_create(
         self,
-        ticket_create_request: TicketCreateRequest,
+        subject: Annotated[str, Field(min_length=1, strict=True, max_length=1000)],
+        department: StrictInt,
+        message: Annotated[str, Field(min_length=1, strict=True)],
+        priority: Optional[TicketCreatePriorityEnum] = None,
+        service_id: Optional[StrictInt] = None,
+        attachment: Optional[Union[StrictStr, Tuple[StrictStr, StrictBytes]]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -576,8 +580,18 @@ class SupportApi:
 
         Create a new support ticket.
 
-        :param ticket_create_request: (required)
-        :type ticket_create_request: TicketCreateRequest
+        :param subject: (required)
+        :type subject: str
+        :param department: (required)
+        :type department: int
+        :param message: (required)
+        :type message: str
+        :param priority:
+        :type priority: TicketCreatePriorityEnum
+        :param service_id:
+        :type service_id: int
+        :param attachment:
+        :type attachment: str or (filename, bytes)
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -601,7 +615,12 @@ class SupportApi:
         """ # noqa: E501
 
         _param = self._support_tickets_create_serialize(
-            ticket_create_request=ticket_create_request,
+            subject=subject,
+            department=department,
+            message=message,
+            priority=priority,
+            service_id=service_id,
+            attachment=attachment,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -625,7 +644,12 @@ class SupportApi:
     @validate_call
     def support_tickets_create_with_http_info(
         self,
-        ticket_create_request: TicketCreateRequest,
+        subject: Annotated[str, Field(min_length=1, strict=True, max_length=1000)],
+        department: StrictInt,
+        message: Annotated[str, Field(min_length=1, strict=True)],
+        priority: Optional[TicketCreatePriorityEnum] = None,
+        service_id: Optional[StrictInt] = None,
+        attachment: Optional[Union[StrictStr, Tuple[StrictStr, StrictBytes]]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -643,8 +667,18 @@ class SupportApi:
 
         Create a new support ticket.
 
-        :param ticket_create_request: (required)
-        :type ticket_create_request: TicketCreateRequest
+        :param subject: (required)
+        :type subject: str
+        :param department: (required)
+        :type department: int
+        :param message: (required)
+        :type message: str
+        :param priority:
+        :type priority: TicketCreatePriorityEnum
+        :param service_id:
+        :type service_id: int
+        :param attachment:
+        :type attachment: str or (filename, bytes)
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -668,7 +702,12 @@ class SupportApi:
         """ # noqa: E501
 
         _param = self._support_tickets_create_serialize(
-            ticket_create_request=ticket_create_request,
+            subject=subject,
+            department=department,
+            message=message,
+            priority=priority,
+            service_id=service_id,
+            attachment=attachment,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -692,7 +731,12 @@ class SupportApi:
     @validate_call
     def support_tickets_create_without_preload_content(
         self,
-        ticket_create_request: TicketCreateRequest,
+        subject: Annotated[str, Field(min_length=1, strict=True, max_length=1000)],
+        department: StrictInt,
+        message: Annotated[str, Field(min_length=1, strict=True)],
+        priority: Optional[TicketCreatePriorityEnum] = None,
+        service_id: Optional[StrictInt] = None,
+        attachment: Optional[Union[StrictStr, Tuple[StrictStr, StrictBytes]]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -710,8 +754,18 @@ class SupportApi:
 
         Create a new support ticket.
 
-        :param ticket_create_request: (required)
-        :type ticket_create_request: TicketCreateRequest
+        :param subject: (required)
+        :type subject: str
+        :param department: (required)
+        :type department: int
+        :param message: (required)
+        :type message: str
+        :param priority:
+        :type priority: TicketCreatePriorityEnum
+        :param service_id:
+        :type service_id: int
+        :param attachment:
+        :type attachment: str or (filename, bytes)
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -735,7 +789,12 @@ class SupportApi:
         """ # noqa: E501
 
         _param = self._support_tickets_create_serialize(
-            ticket_create_request=ticket_create_request,
+            subject=subject,
+            department=department,
+            message=message,
+            priority=priority,
+            service_id=service_id,
+            attachment=attachment,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -754,7 +813,12 @@ class SupportApi:
 
     def _support_tickets_create_serialize(
         self,
-        ticket_create_request,
+        subject,
+        department,
+        message,
+        priority,
+        service_id,
+        attachment,
         _request_auth,
         _content_type,
         _headers,
@@ -779,9 +843,19 @@ class SupportApi:
         # process the query parameters
         # process the header parameters
         # process the form parameters
+        if subject is not None:
+            _form_params.append(('subject', subject))
+        if department is not None:
+            _form_params.append(('department', department))
+        if priority is not None:
+            _form_params.append(('priority', priority))
+        if service_id is not None:
+            _form_params.append(('service_id', service_id))
+        if message is not None:
+            _form_params.append(('message', message))
+        if attachment is not None:
+            _files['attachment'] = attachment
         # process the body parameter
-        if ticket_create_request is not None:
-            _body_params = ticket_create_request
 
 
         # set the HTTP header `Accept`
@@ -799,7 +873,6 @@ class SupportApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json', 
                         'multipart/form-data'
                     ]
                 )
@@ -1638,7 +1711,8 @@ class SupportApi:
     def support_tickets_reply_create(
         self,
         id: StrictStr,
-        ticket_reply_request: TicketReplyRequest,
+        message: Annotated[str, Field(min_length=1, strict=True)],
+        attachment: Optional[Union[StrictStr, Tuple[StrictStr, StrictBytes]]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1658,8 +1732,10 @@ class SupportApi:
 
         :param id: (required)
         :type id: str
-        :param ticket_reply_request: (required)
-        :type ticket_reply_request: TicketReplyRequest
+        :param message: (required)
+        :type message: str
+        :param attachment:
+        :type attachment: str or (filename, bytes)
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1684,7 +1760,8 @@ class SupportApi:
 
         _param = self._support_tickets_reply_create_serialize(
             id=id,
-            ticket_reply_request=ticket_reply_request,
+            message=message,
+            attachment=attachment,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1709,7 +1786,8 @@ class SupportApi:
     def support_tickets_reply_create_with_http_info(
         self,
         id: StrictStr,
-        ticket_reply_request: TicketReplyRequest,
+        message: Annotated[str, Field(min_length=1, strict=True)],
+        attachment: Optional[Union[StrictStr, Tuple[StrictStr, StrictBytes]]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1729,8 +1807,10 @@ class SupportApi:
 
         :param id: (required)
         :type id: str
-        :param ticket_reply_request: (required)
-        :type ticket_reply_request: TicketReplyRequest
+        :param message: (required)
+        :type message: str
+        :param attachment:
+        :type attachment: str or (filename, bytes)
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1755,7 +1835,8 @@ class SupportApi:
 
         _param = self._support_tickets_reply_create_serialize(
             id=id,
-            ticket_reply_request=ticket_reply_request,
+            message=message,
+            attachment=attachment,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1780,7 +1861,8 @@ class SupportApi:
     def support_tickets_reply_create_without_preload_content(
         self,
         id: StrictStr,
-        ticket_reply_request: TicketReplyRequest,
+        message: Annotated[str, Field(min_length=1, strict=True)],
+        attachment: Optional[Union[StrictStr, Tuple[StrictStr, StrictBytes]]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1800,8 +1882,10 @@ class SupportApi:
 
         :param id: (required)
         :type id: str
-        :param ticket_reply_request: (required)
-        :type ticket_reply_request: TicketReplyRequest
+        :param message: (required)
+        :type message: str
+        :param attachment:
+        :type attachment: str or (filename, bytes)
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1826,7 +1910,8 @@ class SupportApi:
 
         _param = self._support_tickets_reply_create_serialize(
             id=id,
-            ticket_reply_request=ticket_reply_request,
+            message=message,
+            attachment=attachment,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1846,7 +1931,8 @@ class SupportApi:
     def _support_tickets_reply_create_serialize(
         self,
         id,
-        ticket_reply_request,
+        message,
+        attachment,
         _request_auth,
         _content_type,
         _headers,
@@ -1873,9 +1959,11 @@ class SupportApi:
         # process the query parameters
         # process the header parameters
         # process the form parameters
+        if message is not None:
+            _form_params.append(('message', message))
+        if attachment is not None:
+            _files['attachment'] = attachment
         # process the body parameter
-        if ticket_reply_request is not None:
-            _body_params = ticket_reply_request
 
 
         # set the HTTP header `Accept`
@@ -1893,7 +1981,6 @@ class SupportApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json', 
                         'multipart/form-data'
                     ]
                 )

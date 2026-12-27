@@ -177,7 +177,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **support_tickets_create**
-> TicketDetail support_tickets_create(ticket_create_request)
+> TicketDetail support_tickets_create(subject, department, message, priority=priority, service_id=service_id, attachment=attachment)
 
 Create a new support ticket.
 
@@ -188,7 +188,6 @@ Create a new support ticket.
 
 ```python
 import pidginhost_sdk
-from pidginhost_sdk.models.ticket_create_request import TicketCreateRequest
 from pidginhost_sdk.models.ticket_detail import TicketDetail
 from pidginhost_sdk.rest import ApiException
 from pprint import pprint
@@ -220,10 +219,15 @@ configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
 with pidginhost_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = pidginhost_sdk.SupportApi(api_client)
-    ticket_create_request = pidginhost_sdk.TicketCreateRequest() # TicketCreateRequest | 
+    subject = 'subject_example' # str | 
+    department = 56 # int | 
+    message = 'message_example' # str | 
+    priority = pidginhost_sdk.TicketCreatePriorityEnum.HIGH # TicketCreatePriorityEnum |  (optional)
+    service_id = 56 # int |  (optional)
+    attachment = ("note.txt", b"log line") # path or (filename, bytes) |  (optional)
 
     try:
-        api_response = api_instance.support_tickets_create(ticket_create_request)
+        api_response = api_instance.support_tickets_create(subject, department, message, priority=priority, service_id=service_id, attachment=attachment)
         print("The response of SupportApi->support_tickets_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -237,7 +241,12 @@ with pidginhost_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **ticket_create_request** | [**TicketCreateRequest**](TicketCreateRequest.md)|  | 
+ **subject** | **str**|  | 
+ **department** | **int**|  | 
+ **message** | **str**|  | 
+ **priority** | [**TicketCreatePriorityEnum**](TicketCreatePriorityEnum.md)|  | [optional] 
+ **service_id** | **int**|  | [optional] 
+ **attachment** | path or (filename, bytes)|  | [optional] 
 
 ### Return type
 
@@ -249,7 +258,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: application/json, multipart/form-data
+ - **Content-Type**: multipart/form-data
  - **Accept**: application/json
 
 ### HTTP response details
@@ -511,7 +520,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **support_tickets_reply_create**
-> TicketReplyResponse support_tickets_reply_create(id, ticket_reply_request)
+> TicketReplyResponse support_tickets_reply_create(id, message, attachment=attachment)
 
 Reply to a ticket.
 
@@ -522,7 +531,6 @@ Reply to a ticket.
 
 ```python
 import pidginhost_sdk
-from pidginhost_sdk.models.ticket_reply_request import TicketReplyRequest
 from pidginhost_sdk.models.ticket_reply_response import TicketReplyResponse
 from pidginhost_sdk.rest import ApiException
 from pprint import pprint
@@ -555,10 +563,11 @@ with pidginhost_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = pidginhost_sdk.SupportApi(api_client)
     id = 'id_example' # str | 
-    ticket_reply_request = pidginhost_sdk.TicketReplyRequest() # TicketReplyRequest | 
+    message = 'message_example' # str | 
+    attachment = ("note.txt", b"log line") # path or (filename, bytes) |  (optional)
 
     try:
-        api_response = api_instance.support_tickets_reply_create(id, ticket_reply_request)
+        api_response = api_instance.support_tickets_reply_create(id, message, attachment=attachment)
         print("The response of SupportApi->support_tickets_reply_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -573,7 +582,8 @@ with pidginhost_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  | 
- **ticket_reply_request** | [**TicketReplyRequest**](TicketReplyRequest.md)|  | 
+ **message** | **str**|  | 
+ **attachment** | path or (filename, bytes)|  | [optional] 
 
 ### Return type
 
@@ -585,7 +595,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: application/json, multipart/form-data
+ - **Content-Type**: multipart/form-data
  - **Accept**: application/json
 
 ### HTTP response details
