@@ -40,7 +40,9 @@ class TestStaticRelease(unittest.TestCase):
                 created_at = '',
                 size = 56,
                 note = '',
-                live = True
+                live = True,
+                stored_bytes = 56,
+                incomplete = True
             )
         else:
             return StaticRelease(
@@ -49,6 +51,8 @@ class TestStaticRelease(unittest.TestCase):
                 size = 56,
                 note = '',
                 live = True,
+                stored_bytes = 56,
+                incomplete = True,
         )
         """
 

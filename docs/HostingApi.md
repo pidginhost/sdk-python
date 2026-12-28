@@ -7,6 +7,8 @@ Method | HTTP request | Description
 [**hosting_hosting_change_password_create**](HostingApi.md#hosting_hosting_change_password_create) | **POST** /api/hosting/hosting/{id}/change-password/ | 
 [**hosting_hosting_list**](HostingApi.md#hosting_hosting_list) | **GET** /api/hosting/hosting/ | 
 [**hosting_hosting_retrieve**](HostingApi.md#hosting_hosting_retrieve) | **GET** /api/hosting/hosting/{id}/ | 
+[**hosting_hosting_revisions_retrieve**](HostingApi.md#hosting_hosting_revisions_retrieve) | **GET** /api/hosting/hosting/{id}/revisions/ | 
+[**hosting_hosting_revisions_update**](HostingApi.md#hosting_hosting_revisions_update) | **PUT** /api/hosting/hosting/{id}/revisions/ | 
 [**hosting_hosting_sites_create**](HostingApi.md#hosting_hosting_sites_create) | **POST** /api/hosting/hosting/{id}/sites/ | 
 [**hosting_hosting_sites_deploys_create**](HostingApi.md#hosting_hosting_sites_deploys_create) | **POST** /api/hosting/hosting/{id}/sites/{domain}/deploys/ | 
 [**hosting_hosting_sites_deploys_retrieve**](HostingApi.md#hosting_hosting_sites_deploys_retrieve) | **GET** /api/hosting/hosting/{id}/sites/{domain}/deploys/{deploy_id}/ | 
@@ -282,6 +284,194 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **hosting_hosting_revisions_retrieve**
+> StaticRevisions hosting_hosting_revisions_retrieve(id)
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
+intersection with the route's existing permission classes (spec §6).
+
+Detail routes (``self.detail``) defer the role/scope check to
+``has_object_permission`` so the account-scoped ``get_object`` answers 404
+for foreign IDs before any role denial; every other route enforces in
+``has_permission``. A detail action that never calls ``get_object`` would
+skip enforcement — the route probes pin the denial for each route.
+
+### Example
+
+* Api Key Authentication (tokenAuth):
+* Api Key Authentication (cookieAuth):
+
+```python
+import pidginhost_sdk
+from pidginhost_sdk.models.static_revisions import StaticRevisions
+from pidginhost_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://www.pidginhost.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = pidginhost_sdk.Configuration(
+    host = "https://www.pidginhost.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: tokenAuth
+configuration.api_key['tokenAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['tokenAuth'] = 'Bearer'
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with pidginhost_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = pidginhost_sdk.HostingApi(api_client)
+    id = 56 # int | 
+
+    try:
+        api_response = api_instance.hosting_hosting_revisions_retrieve(id)
+        print("The response of HostingApi->hosting_hosting_revisions_retrieve:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingApi->hosting_hosting_revisions_retrieve: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**|  | 
+
+### Return type
+
+[**StaticRevisions**](StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**409** |  |  -  |
+**503** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **hosting_hosting_revisions_update**
+> StaticRevisions hosting_hosting_revisions_update(id, change_static_revisions_request)
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
+intersection with the route's existing permission classes (spec §6).
+
+Detail routes (``self.detail``) defer the role/scope check to
+``has_object_permission`` so the account-scoped ``get_object`` answers 404
+for foreign IDs before any role denial; every other route enforces in
+``has_permission``. A detail action that never calls ``get_object`` would
+skip enforcement — the route probes pin the denial for each route.
+
+### Example
+
+* Api Key Authentication (tokenAuth):
+* Api Key Authentication (cookieAuth):
+
+```python
+import pidginhost_sdk
+from pidginhost_sdk.models.change_static_revisions_request import ChangeStaticRevisionsRequest
+from pidginhost_sdk.models.static_revisions import StaticRevisions
+from pidginhost_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://www.pidginhost.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = pidginhost_sdk.Configuration(
+    host = "https://www.pidginhost.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: tokenAuth
+configuration.api_key['tokenAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['tokenAuth'] = 'Bearer'
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with pidginhost_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = pidginhost_sdk.HostingApi(api_client)
+    id = 56 # int | 
+    change_static_revisions_request = pidginhost_sdk.ChangeStaticRevisionsRequest() # ChangeStaticRevisionsRequest | 
+
+    try:
+        api_response = api_instance.hosting_hosting_revisions_update(id, change_static_revisions_request)
+        print("The response of HostingApi->hosting_hosting_revisions_update:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingApi->hosting_hosting_revisions_update: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**|  | 
+ **change_static_revisions_request** | [**ChangeStaticRevisionsRequest**](ChangeStaticRevisionsRequest.md)|  | 
+
+### Return type
+
+[**StaticRevisions**](StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**409** |  |  -  |
+**503** |  |  -  |
+**400** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1328,7 +1518,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **hosting_hosting_sites_releases_activate_create**
-> hosting_hosting_sites_releases_activate_create(domain, id, release_id)
+> hosting_hosting_sites_releases_activate_create(domain, id, release_id, activate_static_release_request=activate_static_release_request)
 
 Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
 intersection with the route's existing permission classes (spec §6).
@@ -1346,6 +1536,7 @@ skip enforcement — the route probes pin the denial for each route.
 
 ```python
 import pidginhost_sdk
+from pidginhost_sdk.models.activate_static_release_request import ActivateStaticReleaseRequest
 from pidginhost_sdk.rest import ApiException
 from pprint import pprint
 
@@ -1379,9 +1570,10 @@ with pidginhost_sdk.ApiClient(configuration) as api_client:
     domain = 'domain_example' # str | 
     id = 56 # int | 
     release_id = 'release_id_example' # str | 
+    activate_static_release_request = pidginhost_sdk.ActivateStaticReleaseRequest() # ActivateStaticReleaseRequest |  (optional)
 
     try:
-        api_instance.hosting_hosting_sites_releases_activate_create(domain, id, release_id)
+        api_instance.hosting_hosting_sites_releases_activate_create(domain, id, release_id, activate_static_release_request=activate_static_release_request)
     except Exception as e:
         print("Exception when calling HostingApi->hosting_hosting_sites_releases_activate_create: %s\n" % e)
 ```
@@ -1396,6 +1588,7 @@ Name | Type | Description  | Notes
  **domain** | **str**|  | 
  **id** | **int**|  | 
  **release_id** | **str**|  | 
+ **activate_static_release_request** | [**ActivateStaticReleaseRequest**](ActivateStaticReleaseRequest.md)|  | [optional] 
 
 ### Return type
 
@@ -1407,7 +1600,7 @@ void (empty response body)
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1417,6 +1610,7 @@ void (empty response body)
 **204** | No response body |  -  |
 **409** |  |  -  |
 **503** |  |  -  |
+**400** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -20,6 +20,7 @@ from pidginhost_sdk.models.api_token_list import APITokenList
 from pidginhost_sdk.models.account_session_response import AccountSessionResponse
 from pidginhost_sdk.models.activate_free_dns_request import ActivateFreeDNSRequest
 from pidginhost_sdk.models.activate_free_dns_response import ActivateFreeDNSResponse
+from pidginhost_sdk.models.activate_static_release_request import ActivateStaticReleaseRequest
 from pidginhost_sdk.models.activity_log_entry import ActivityLogEntry
 from pidginhost_sdk.models.activity_log_response import ActivityLogResponse
 from pidginhost_sdk.models.add_server_response import AddServerResponse
@@ -57,6 +58,7 @@ from pidginhost_sdk.models.change_billing_cycle_response import ChangeBillingCyc
 from pidginhost_sdk.models.change_company_request import ChangeCompanyRequest
 from pidginhost_sdk.models.change_company_response import ChangeCompanyResponse
 from pidginhost_sdk.models.change_password_request import ChangePasswordRequest
+from pidginhost_sdk.models.change_static_revisions_request import ChangeStaticRevisionsRequest
 from pidginhost_sdk.models.check_availability_request import CheckAvailabilityRequest
 from pidginhost_sdk.models.cluster_add_request import ClusterAddRequest
 from pidginhost_sdk.models.cluster_add_response import ClusterAddResponse
@@ -459,6 +461,7 @@ from pidginhost_sdk.models.snapshot_rollback_queued import SnapshotRollbackQueue
 from pidginhost_sdk.models.source_enum import SourceEnum
 from pidginhost_sdk.models.spa_enum import SpaEnum
 from pidginhost_sdk.models.static_api_error import StaticAPIError
+from pidginhost_sdk.models.static_bad_request import StaticBadRequest
 from pidginhost_sdk.models.static_deploy import StaticDeploy
 from pidginhost_sdk.models.static_deploy_error import StaticDeployError
 from pidginhost_sdk.models.static_hosting_status import StaticHostingStatus
@@ -467,6 +470,7 @@ from pidginhost_sdk.models.static_name import StaticName
 from pidginhost_sdk.models.static_name_list import StaticNameList
 from pidginhost_sdk.models.static_release import StaticRelease
 from pidginhost_sdk.models.static_release_list import StaticReleaseList
+from pidginhost_sdk.models.static_revisions import StaticRevisions
 from pidginhost_sdk.models.static_site import StaticSite
 from pidginhost_sdk.models.static_site_list import StaticSiteList
 from pidginhost_sdk.models.static_ticket import StaticTicket

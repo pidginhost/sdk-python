@@ -18,8 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,7 +33,9 @@ class StaticRelease(BaseModel):
     size: StrictInt
     note: StrictStr
     live: StrictBool
-    __properties: ClassVar[List[str]] = ["id", "created_at", "size", "note", "live"]
+    stored_bytes: Optional[StrictInt] = Field(description="Space an earlier version takes by itself. Null when the panel does not report it.")
+    incomplete: StrictBool
+    __properties: ClassVar[List[str]] = ["id", "created_at", "size", "note", "live", "stored_bytes", "incomplete"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +76,11 @@ class StaticRelease(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if stored_bytes (nullable) is None
+        # and model_fields_set contains the field
+        if self.stored_bytes is None and "stored_bytes" in self.model_fields_set:
+            _dict['stored_bytes'] = None
+
         return _dict
 
     @classmethod
@@ -90,7 +97,9 @@ class StaticRelease(BaseModel):
             "created_at": obj.get("created_at"),
             "size": obj.get("size"),
             "note": obj.get("note"),
-            "live": obj.get("live")
+            "live": obj.get("live"),
+            "stored_bytes": obj.get("stored_bytes"),
+            "incomplete": obj.get("incomplete")
         })
         return _obj
 

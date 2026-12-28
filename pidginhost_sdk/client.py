@@ -54,8 +54,17 @@ class PidginHost:
         self.kubernetes = KubernetesApi(self._api_client)
         self.support = SupportApi(self._api_client)
 
-    def close(self):
-        self._api_client.close()
+    def close(self) -> None:
+        """Close idle connections. Finish reading or close any raw responses."""
+        manager = self._api_client.rest_client.pool_manager
+        # Detach the pools atomically so concurrent requests and close() calls
+        # cannot pick up a pool we are closing.
+        with manager.pools.lock:
+            pools = [manager.pools[key] for key in manager.pools.keys()]
+            manager.clear()
+        # API errors and raw responses can keep detached pools alive.
+        for pool in pools:
+            pool.close()
 
     def __enter__(self):
         return self

@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **size** | **int** |  | 
 **note** | **str** |  | 
 **live** | **bool** |  | 
+**stored_bytes** | **int** | Space an earlier version takes by itself. Null when the panel does not report it. | 
+**incomplete** | **bool** |  | 
 
 ## Example
 

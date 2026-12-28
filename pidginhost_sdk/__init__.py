@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.22.0"
+__version__ = "0.23.0"
 
 # Define package exports
 __all__ = [
@@ -46,6 +46,7 @@ __all__ = [
     "AccountSessionResponse",
     "ActivateFreeDNSRequest",
     "ActivateFreeDNSResponse",
+    "ActivateStaticReleaseRequest",
     "ActivityLogEntry",
     "ActivityLogResponse",
     "AddServerResponse",
@@ -83,6 +84,7 @@ __all__ = [
     "ChangeCompanyRequest",
     "ChangeCompanyResponse",
     "ChangePasswordRequest",
+    "ChangeStaticRevisionsRequest",
     "CheckAvailabilityRequest",
     "ClusterAddRequest",
     "ClusterAddResponse",
@@ -485,6 +487,7 @@ __all__ = [
     "SourceEnum",
     "SpaEnum",
     "StaticAPIError",
+    "StaticBadRequest",
     "StaticDeploy",
     "StaticDeployError",
     "StaticHostingStatus",
@@ -493,6 +496,7 @@ __all__ = [
     "StaticNameList",
     "StaticRelease",
     "StaticReleaseList",
+    "StaticRevisions",
     "StaticSite",
     "StaticSiteList",
     "StaticTicket",
@@ -571,6 +575,7 @@ from pidginhost_sdk.models.api_token_list import APITokenList as APITokenList
 from pidginhost_sdk.models.account_session_response import AccountSessionResponse as AccountSessionResponse
 from pidginhost_sdk.models.activate_free_dns_request import ActivateFreeDNSRequest as ActivateFreeDNSRequest
 from pidginhost_sdk.models.activate_free_dns_response import ActivateFreeDNSResponse as ActivateFreeDNSResponse
+from pidginhost_sdk.models.activate_static_release_request import ActivateStaticReleaseRequest as ActivateStaticReleaseRequest
 from pidginhost_sdk.models.activity_log_entry import ActivityLogEntry as ActivityLogEntry
 from pidginhost_sdk.models.activity_log_response import ActivityLogResponse as ActivityLogResponse
 from pidginhost_sdk.models.add_server_response import AddServerResponse as AddServerResponse
@@ -608,6 +613,7 @@ from pidginhost_sdk.models.change_billing_cycle_response import ChangeBillingCyc
 from pidginhost_sdk.models.change_company_request import ChangeCompanyRequest as ChangeCompanyRequest
 from pidginhost_sdk.models.change_company_response import ChangeCompanyResponse as ChangeCompanyResponse
 from pidginhost_sdk.models.change_password_request import ChangePasswordRequest as ChangePasswordRequest
+from pidginhost_sdk.models.change_static_revisions_request import ChangeStaticRevisionsRequest as ChangeStaticRevisionsRequest
 from pidginhost_sdk.models.check_availability_request import CheckAvailabilityRequest as CheckAvailabilityRequest
 from pidginhost_sdk.models.cluster_add_request import ClusterAddRequest as ClusterAddRequest
 from pidginhost_sdk.models.cluster_add_response import ClusterAddResponse as ClusterAddResponse
@@ -1010,6 +1016,7 @@ from pidginhost_sdk.models.snapshot_rollback_queued import SnapshotRollbackQueue
 from pidginhost_sdk.models.source_enum import SourceEnum as SourceEnum
 from pidginhost_sdk.models.spa_enum import SpaEnum as SpaEnum
 from pidginhost_sdk.models.static_api_error import StaticAPIError as StaticAPIError
+from pidginhost_sdk.models.static_bad_request import StaticBadRequest as StaticBadRequest
 from pidginhost_sdk.models.static_deploy import StaticDeploy as StaticDeploy
 from pidginhost_sdk.models.static_deploy_error import StaticDeployError as StaticDeployError
 from pidginhost_sdk.models.static_hosting_status import StaticHostingStatus as StaticHostingStatus
@@ -1018,6 +1025,7 @@ from pidginhost_sdk.models.static_name import StaticName as StaticName
 from pidginhost_sdk.models.static_name_list import StaticNameList as StaticNameList
 from pidginhost_sdk.models.static_release import StaticRelease as StaticRelease
 from pidginhost_sdk.models.static_release_list import StaticReleaseList as StaticReleaseList
+from pidginhost_sdk.models.static_revisions import StaticRevisions as StaticRevisions
 from pidginhost_sdk.models.static_site import StaticSite as StaticSite
 from pidginhost_sdk.models.static_site_list import StaticSiteList as StaticSiteList
 from pidginhost_sdk.models.static_ticket import StaticTicket as StaticTicket

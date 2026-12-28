@@ -42,7 +42,9 @@ class TestStaticReleaseList(unittest.TestCase):
                         created_at = '', 
                         size = 56, 
                         note = '', 
-                        live = True, )
+                        live = True, 
+                        stored_bytes = 56, 
+                        incomplete = True, )
                     ]
             )
         else:
@@ -53,7 +55,9 @@ class TestStaticReleaseList(unittest.TestCase):
                         created_at = '', 
                         size = 56, 
                         note = '', 
-                        live = True, )
+                        live = True, 
+                        stored_bytes = 56, 
+                        incomplete = True, )
                     ],
         )
         """

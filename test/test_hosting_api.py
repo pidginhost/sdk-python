@@ -45,6 +45,18 @@ class TestHostingApi(unittest.TestCase):
         """
         pass
 
+    def test_hosting_hosting_revisions_retrieve(self) -> None:
+        """Test case for hosting_hosting_revisions_retrieve
+
+        """
+        pass
+
+    def test_hosting_hosting_revisions_update(self) -> None:
+        """Test case for hosting_hosting_revisions_update
+
+        """
+        pass
+
     def test_hosting_hosting_sites_create(self) -> None:
         """Test case for hosting_hosting_sites_create
 
