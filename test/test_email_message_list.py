@@ -39,7 +39,9 @@ class TestEmailMessageList(unittest.TestCase):
                 results = [
                     pidginhost_sdk.models.email_message_summary.EmailMessageSummary(
                         message_id = '', 
-                        status = '', 
+                        recipient = '', 
+                        status = 'accepted', 
+                        reason = '', 
                         last_event_at = '', )
                     ],
                 count = 56,
@@ -51,7 +53,9 @@ class TestEmailMessageList(unittest.TestCase):
                 results = [
                     pidginhost_sdk.models.email_message_summary.EmailMessageSummary(
                         message_id = '', 
-                        status = '', 
+                        recipient = '', 
+                        status = 'accepted', 
+                        reason = '', 
                         last_event_at = '', )
                     ],
                 count = 56,

@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from pidginhost_sdk.models.dns_source_enum import DnsSourceEnum
 from pidginhost_sdk.models.sending_domain_status_enum import SendingDomainStatusEnum
@@ -36,13 +36,16 @@ class SendingDomain(BaseModel):
     dns_source: DnsSourceEnum
     use_inbound: StrictBool
     dkim_selector: StrictStr
-    dkim_record: StrictStr
-    spf_record: StrictStr
-    dmarc_record: StrictStr
+    dkim_record: StrictStr = Field(description="Required. TXT value for <dkim_selector>._domainkey.<name>.")
+    dkim_previous_selector: StrictStr
+    dkim_previous_retire_at: Optional[StrictStr]
+    return_path_record: StrictStr = Field(description="Required. CNAME target for psrp.<name>.")
+    spf_record: StrictStr = Field(description="Always empty. Keep your own SPF record as it is.")
+    dmarc_record: StrictStr = Field(description="Optional. TXT value for _dmarc.<name> if neither it nor a parent domain has a DMARC policy.")
     verified_at: Optional[StrictStr]
     last_check_at: Optional[StrictStr]
-    last_check_errors: Optional[Any]
-    __properties: ClassVar[List[str]] = ["id", "name", "status", "dns_source", "use_inbound", "dkim_selector", "dkim_record", "spf_record", "dmarc_record", "verified_at", "last_check_at", "last_check_errors"]
+    last_check_errors: List[StrictStr]
+    __properties: ClassVar[List[str]] = ["id", "name", "status", "dns_source", "use_inbound", "dkim_selector", "dkim_record", "dkim_previous_selector", "dkim_previous_retire_at", "return_path_record", "spf_record", "dmarc_record", "verified_at", "last_check_at", "last_check_errors"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +89,9 @@ class SendingDomain(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
@@ -95,6 +101,9 @@ class SendingDomain(BaseModel):
             "use_inbound",
             "dkim_selector",
             "dkim_record",
+            "dkim_previous_selector",
+            "dkim_previous_retire_at",
+            "return_path_record",
             "spf_record",
             "dmarc_record",
             "verified_at",
@@ -107,6 +116,11 @@ class SendingDomain(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if dkim_previous_retire_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.dkim_previous_retire_at is None and "dkim_previous_retire_at" in self.model_fields_set:
+            _dict['dkim_previous_retire_at'] = None
+
         # set to None if verified_at (nullable) is None
         # and model_fields_set contains the field
         if self.verified_at is None and "verified_at" in self.model_fields_set:
@@ -116,11 +130,6 @@ class SendingDomain(BaseModel):
         # and model_fields_set contains the field
         if self.last_check_at is None and "last_check_at" in self.model_fields_set:
             _dict['last_check_at'] = None
-
-        # set to None if last_check_errors (nullable) is None
-        # and model_fields_set contains the field
-        if self.last_check_errors is None and "last_check_errors" in self.model_fields_set:
-            _dict['last_check_errors'] = None
 
         return _dict
 
@@ -141,6 +150,9 @@ class SendingDomain(BaseModel):
             "use_inbound": obj.get("use_inbound"),
             "dkim_selector": obj.get("dkim_selector"),
             "dkim_record": obj.get("dkim_record"),
+            "dkim_previous_selector": obj.get("dkim_previous_selector"),
+            "dkim_previous_retire_at": obj.get("dkim_previous_retire_at"),
+            "return_path_record": obj.get("return_path_record"),
             "spf_record": obj.get("spf_record"),
             "dmarc_record": obj.get("dmarc_record"),
             "verified_at": obj.get("verified_at"),

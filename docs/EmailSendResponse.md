@@ -5,9 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**message_id** | **object** |  | 
+**message_id** | **str** | Id of the message to the first recipient. | 
 **queued_at** | **str** |  | 
-**status** | [**EmailSendResponseStatusEnum**](EmailSendResponseStatusEnum.md) |  | 
+**status** | [**EmailSendResponseStatusEnum**](EmailSendResponseStatusEnum.md) | Partial means that some recipients were refused. See messages.  * &#x60;queued&#x60; - queued * &#x60;partial&#x60; - partial | 
+**messages** | [**List[SentMessage]**](SentMessage.md) |  | 
 
 ## Example
 

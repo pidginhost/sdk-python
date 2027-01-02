@@ -18,19 +18,18 @@ from typing_extensions import Annotated
 
 from datetime import date
 from pydantic import Field, StrictInt, StrictStr
-from typing import Any, Dict, Optional
+from typing import Optional
 from typing_extensions import Annotated
 from pidginhost_sdk.models.api_credential import ApiCredential
 from pidginhost_sdk.models.api_credential_created import ApiCredentialCreated
 from pidginhost_sdk.models.credential_create_request import CredentialCreateRequest
 from pidginhost_sdk.models.domain_add_request import DomainAddRequest
+from pidginhost_sdk.models.email_message_detail import EmailMessageDetail
 from pidginhost_sdk.models.email_message_list import EmailMessageList
 from pidginhost_sdk.models.email_send_response import EmailSendResponse
 from pidginhost_sdk.models.email_service import EmailService
 from pidginhost_sdk.models.email_stats import EmailStats
 from pidginhost_sdk.models.inbound_route import InboundRoute
-from pidginhost_sdk.models.inbound_route_create_request import InboundRouteCreateRequest
-from pidginhost_sdk.models.inbound_route_write_response import InboundRouteWriteResponse
 from pidginhost_sdk.models.paginated_api_credential_list import PaginatedApiCredentialList
 from pidginhost_sdk.models.paginated_email_service_list import PaginatedEmailServiceList
 from pidginhost_sdk.models.paginated_inbound_route_list import PaginatedInboundRouteList
@@ -38,7 +37,6 @@ from pidginhost_sdk.models.paginated_sandbox_address_list import PaginatedSandbo
 from pidginhost_sdk.models.paginated_sending_domain_list import PaginatedSendingDomainList
 from pidginhost_sdk.models.paginated_smtp_credential_list import PaginatedSmtpCredentialList
 from pidginhost_sdk.models.paginated_suppression_entry_list import PaginatedSuppressionEntryList
-from pidginhost_sdk.models.patched_inbound_route_create_request import PatchedInboundRouteCreateRequest
 from pidginhost_sdk.models.sandbox_address import SandboxAddress
 from pidginhost_sdk.models.sandbox_address_request import SandboxAddressRequest
 from pidginhost_sdk.models.send_request import SendRequest
@@ -48,7 +46,6 @@ from pidginhost_sdk.models.smtp_credential_created import SmtpCredentialCreated
 from pidginhost_sdk.models.subscribe_request import SubscribeRequest
 from pidginhost_sdk.models.suppression_add_request import SuppressionAddRequest
 from pidginhost_sdk.models.suppression_entry import SuppressionEntry
-from pidginhost_sdk.models.toggle_inbound_request import ToggleInboundRequest
 
 from pidginhost_sdk.api_client import ApiClient, RequestSerialized
 from pidginhost_sdk.api_response import ApiResponse
@@ -1400,10 +1397,9 @@ class EmailApi:
 
 
     @validate_call
-    def email_domains_inbound_routes_create(
+    def email_domains_destroy(
         self,
-        domain_pk: StrictInt,
-        inbound_route_create_request: InboundRouteCreateRequest,
+        id: Annotated[StrictInt, Field(description="A unique integer value identifying this sending domain.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1416,15 +1412,13 @@ class EmailApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> InboundRouteWriteResponse:
-        """email_domains_inbound_routes_create
+    ) -> None:
+        """email_domains_destroy
 
         Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
 
-        :param domain_pk: (required)
-        :type domain_pk: int
-        :param inbound_route_create_request: (required)
-        :type inbound_route_create_request: InboundRouteCreateRequest
+        :param id: A unique integer value identifying this sending domain. (required)
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1447,9 +1441,8 @@ class EmailApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._email_domains_inbound_routes_create_serialize(
-            domain_pk=domain_pk,
-            inbound_route_create_request=inbound_route_create_request,
+        _param = self._email_domains_destroy_serialize(
+            id=id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1457,7 +1450,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "InboundRouteWriteResponse",
+            '204': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1471,10 +1464,9 @@ class EmailApi:
 
 
     @validate_call
-    def email_domains_inbound_routes_create_with_http_info(
+    def email_domains_destroy_with_http_info(
         self,
-        domain_pk: StrictInt,
-        inbound_route_create_request: InboundRouteCreateRequest,
+        id: Annotated[StrictInt, Field(description="A unique integer value identifying this sending domain.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1487,15 +1479,13 @@ class EmailApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[InboundRouteWriteResponse]:
-        """email_domains_inbound_routes_create
+    ) -> ApiResponse[None]:
+        """email_domains_destroy
 
         Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
 
-        :param domain_pk: (required)
-        :type domain_pk: int
-        :param inbound_route_create_request: (required)
-        :type inbound_route_create_request: InboundRouteCreateRequest
+        :param id: A unique integer value identifying this sending domain. (required)
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1518,9 +1508,8 @@ class EmailApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._email_domains_inbound_routes_create_serialize(
-            domain_pk=domain_pk,
-            inbound_route_create_request=inbound_route_create_request,
+        _param = self._email_domains_destroy_serialize(
+            id=id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1528,7 +1517,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "InboundRouteWriteResponse",
+            '204': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1542,10 +1531,9 @@ class EmailApi:
 
 
     @validate_call
-    def email_domains_inbound_routes_create_without_preload_content(
+    def email_domains_destroy_without_preload_content(
         self,
-        domain_pk: StrictInt,
-        inbound_route_create_request: InboundRouteCreateRequest,
+        id: Annotated[StrictInt, Field(description="A unique integer value identifying this sending domain.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1559,14 +1547,12 @@ class EmailApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """email_domains_inbound_routes_create
+        """email_domains_destroy
 
         Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
 
-        :param domain_pk: (required)
-        :type domain_pk: int
-        :param inbound_route_create_request: (required)
-        :type inbound_route_create_request: InboundRouteCreateRequest
+        :param id: A unique integer value identifying this sending domain. (required)
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1589,9 +1575,8 @@ class EmailApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._email_domains_inbound_routes_create_serialize(
-            domain_pk=domain_pk,
-            inbound_route_create_request=inbound_route_create_request,
+        _param = self._email_domains_destroy_serialize(
+            id=id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1599,7 +1584,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "InboundRouteWriteResponse",
+            '204': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1608,10 +1593,9 @@ class EmailApi:
         return response_data.response
 
 
-    def _email_domains_inbound_routes_create_serialize(
+    def _email_domains_destroy_serialize(
         self,
-        domain_pk,
-        inbound_route_create_request,
+        id,
         _request_auth,
         _content_type,
         _headers,
@@ -1633,37 +1617,15 @@ class EmailApi:
         _body_params: Optional[bytes] = None
 
         # process the path parameters
-        if domain_pk is not None:
-            _path_params['domain_pk'] = domain_pk
+        if id is not None:
+            _path_params['id'] = id
         # process the query parameters
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if inbound_route_create_request is not None:
-            _body_params = inbound_route_create_request
 
 
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
 
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1672,8 +1634,8 @@ class EmailApi:
         ]
 
         return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/api/email/domains/{domain_pk}/inbound_routes/',
+            method='DELETE',
+            resource_path='/api/email/domains/{id}/',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1709,7 +1671,7 @@ class EmailApi:
     ) -> PaginatedInboundRouteList:
         """email_domains_inbound_routes_list
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Inbound mail is not offered. Routes saved earlier stay readable.
 
         :param domain_pk: (required)
         :type domain_pk: int
@@ -1780,7 +1742,7 @@ class EmailApi:
     ) -> ApiResponse[PaginatedInboundRouteList]:
         """email_domains_inbound_routes_list
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Inbound mail is not offered. Routes saved earlier stay readable.
 
         :param domain_pk: (required)
         :type domain_pk: int
@@ -1851,7 +1813,7 @@ class EmailApi:
     ) -> RESTResponseType:
         """email_domains_inbound_routes_list
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Inbound mail is not offered. Routes saved earlier stay readable.
 
         :param domain_pk: (required)
         :type domain_pk: int
@@ -2513,7 +2475,7 @@ class EmailApi:
     ) -> SendingDomain:
         """email_domains_rotate_dkim_create
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned `dkim_record` under the new `dkim_selector`, then call verify. Keep the record of `dkim_previous_selector` until `dkim_previous_retire_at`.
 
         :param id: A unique integer value identifying this sending domain. (required)
         :type id: int
@@ -2580,7 +2542,7 @@ class EmailApi:
     ) -> ApiResponse[SendingDomain]:
         """email_domains_rotate_dkim_create
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned `dkim_record` under the new `dkim_selector`, then call verify. Keep the record of `dkim_previous_selector` until `dkim_previous_retire_at`.
 
         :param id: A unique integer value identifying this sending domain. (required)
         :type id: int
@@ -2647,7 +2609,7 @@ class EmailApi:
     ) -> RESTResponseType:
         """email_domains_rotate_dkim_create
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned `dkim_record` under the new `dkim_selector`, then call verify. Keep the record of `dkim_previous_selector` until `dkim_previous_retire_at`.
 
         :param id: A unique integer value identifying this sending domain. (required)
         :type id: int
@@ -2741,296 +2703,6 @@ class EmailApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/api/email/domains/{id}/rotate_dkim/',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def email_domains_toggle_inbound_create(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this sending domain.")],
-        toggle_inbound_request: Optional[ToggleInboundRequest] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SendingDomain:
-        """email_domains_toggle_inbound_create
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this sending domain. (required)
-        :type id: int
-        :param toggle_inbound_request:
-        :type toggle_inbound_request: ToggleInboundRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_domains_toggle_inbound_create_serialize(
-            id=id,
-            toggle_inbound_request=toggle_inbound_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SendingDomain",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def email_domains_toggle_inbound_create_with_http_info(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this sending domain.")],
-        toggle_inbound_request: Optional[ToggleInboundRequest] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SendingDomain]:
-        """email_domains_toggle_inbound_create
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this sending domain. (required)
-        :type id: int
-        :param toggle_inbound_request:
-        :type toggle_inbound_request: ToggleInboundRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_domains_toggle_inbound_create_serialize(
-            id=id,
-            toggle_inbound_request=toggle_inbound_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SendingDomain",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def email_domains_toggle_inbound_create_without_preload_content(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this sending domain.")],
-        toggle_inbound_request: Optional[ToggleInboundRequest] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """email_domains_toggle_inbound_create
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this sending domain. (required)
-        :type id: int
-        :param toggle_inbound_request:
-        :type toggle_inbound_request: ToggleInboundRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_domains_toggle_inbound_create_serialize(
-            id=id,
-            toggle_inbound_request=toggle_inbound_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SendingDomain",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _email_domains_toggle_inbound_create_serialize(
-        self,
-        id,
-        toggle_inbound_request,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if id is not None:
-            _path_params['id'] = id
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if toggle_inbound_request is not None:
-            _body_params = toggle_inbound_request
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'tokenAuth', 
-            'cookieAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/api/email/domains/{id}/toggle_inbound/',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3309,536 +2981,6 @@ class EmailApi:
 
 
     @validate_call
-    def email_inbound_routes_create(
-        self,
-        inbound_route_create_request: InboundRouteCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> InboundRouteWriteResponse:
-        """email_inbound_routes_create
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param inbound_route_create_request: (required)
-        :type inbound_route_create_request: InboundRouteCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_inbound_routes_create_serialize(
-            inbound_route_create_request=inbound_route_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '201': "InboundRouteWriteResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def email_inbound_routes_create_with_http_info(
-        self,
-        inbound_route_create_request: InboundRouteCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[InboundRouteWriteResponse]:
-        """email_inbound_routes_create
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param inbound_route_create_request: (required)
-        :type inbound_route_create_request: InboundRouteCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_inbound_routes_create_serialize(
-            inbound_route_create_request=inbound_route_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '201': "InboundRouteWriteResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def email_inbound_routes_create_without_preload_content(
-        self,
-        inbound_route_create_request: InboundRouteCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """email_inbound_routes_create
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param inbound_route_create_request: (required)
-        :type inbound_route_create_request: InboundRouteCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_inbound_routes_create_serialize(
-            inbound_route_create_request=inbound_route_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '201': "InboundRouteWriteResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _email_inbound_routes_create_serialize(
-        self,
-        inbound_route_create_request,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if inbound_route_create_request is not None:
-            _body_params = inbound_route_create_request
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'tokenAuth', 
-            'cookieAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/api/email/inbound_routes/',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def email_inbound_routes_destroy(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this inbound route.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """email_inbound_routes_destroy
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this inbound route. (required)
-        :type id: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_inbound_routes_destroy_serialize(
-            id=id,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def email_inbound_routes_destroy_with_http_info(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this inbound route.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """email_inbound_routes_destroy
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this inbound route. (required)
-        :type id: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_inbound_routes_destroy_serialize(
-            id=id,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def email_inbound_routes_destroy_without_preload_content(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this inbound route.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """email_inbound_routes_destroy
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this inbound route. (required)
-        :type id: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_inbound_routes_destroy_serialize(
-            id=id,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _email_inbound_routes_destroy_serialize(
-        self,
-        id,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if id is not None:
-            _path_params['id'] = id
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'tokenAuth', 
-            'cookieAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='DELETE',
-            resource_path='/api/email/inbound_routes/{id}/',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def email_inbound_routes_list(
         self,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
@@ -3857,7 +2999,7 @@ class EmailApi:
     ) -> PaginatedInboundRouteList:
         """email_inbound_routes_list
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Inbound mail is not offered. Routes saved earlier stay readable.
 
         :param page: A page number within the paginated result set.
         :type page: int
@@ -3924,7 +3066,7 @@ class EmailApi:
     ) -> ApiResponse[PaginatedInboundRouteList]:
         """email_inbound_routes_list
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Inbound mail is not offered. Routes saved earlier stay readable.
 
         :param page: A page number within the paginated result set.
         :type page: int
@@ -3991,7 +3133,7 @@ class EmailApi:
     ) -> RESTResponseType:
         """email_inbound_routes_list
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Inbound mail is not offered. Routes saved earlier stay readable.
 
         :param page: A page number within the paginated result set.
         :type page: int
@@ -4103,296 +3245,6 @@ class EmailApi:
 
 
     @validate_call
-    def email_inbound_routes_partial_update(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this inbound route.")],
-        patched_inbound_route_create_request: Optional[PatchedInboundRouteCreateRequest] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> InboundRouteWriteResponse:
-        """email_inbound_routes_partial_update
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this inbound route. (required)
-        :type id: int
-        :param patched_inbound_route_create_request:
-        :type patched_inbound_route_create_request: PatchedInboundRouteCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_inbound_routes_partial_update_serialize(
-            id=id,
-            patched_inbound_route_create_request=patched_inbound_route_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "InboundRouteWriteResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def email_inbound_routes_partial_update_with_http_info(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this inbound route.")],
-        patched_inbound_route_create_request: Optional[PatchedInboundRouteCreateRequest] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[InboundRouteWriteResponse]:
-        """email_inbound_routes_partial_update
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this inbound route. (required)
-        :type id: int
-        :param patched_inbound_route_create_request:
-        :type patched_inbound_route_create_request: PatchedInboundRouteCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_inbound_routes_partial_update_serialize(
-            id=id,
-            patched_inbound_route_create_request=patched_inbound_route_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "InboundRouteWriteResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def email_inbound_routes_partial_update_without_preload_content(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this inbound route.")],
-        patched_inbound_route_create_request: Optional[PatchedInboundRouteCreateRequest] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """email_inbound_routes_partial_update
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this inbound route. (required)
-        :type id: int
-        :param patched_inbound_route_create_request:
-        :type patched_inbound_route_create_request: PatchedInboundRouteCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_inbound_routes_partial_update_serialize(
-            id=id,
-            patched_inbound_route_create_request=patched_inbound_route_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "InboundRouteWriteResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _email_inbound_routes_partial_update_serialize(
-        self,
-        id,
-        patched_inbound_route_create_request,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if id is not None:
-            _path_params['id'] = id
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if patched_inbound_route_create_request is not None:
-            _body_params = patched_inbound_route_create_request
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'tokenAuth', 
-            'cookieAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='PATCH',
-            resource_path='/api/email/inbound_routes/{id}/',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def email_inbound_routes_retrieve(
         self,
         id: Annotated[StrictInt, Field(description="A unique integer value identifying this inbound route.")],
@@ -4411,7 +3263,7 @@ class EmailApi:
     ) -> InboundRoute:
         """email_inbound_routes_retrieve
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Inbound mail is not offered. Routes saved earlier stay readable.
 
         :param id: A unique integer value identifying this inbound route. (required)
         :type id: int
@@ -4478,7 +3330,7 @@ class EmailApi:
     ) -> ApiResponse[InboundRoute]:
         """email_inbound_routes_retrieve
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Inbound mail is not offered. Routes saved earlier stay readable.
 
         :param id: A unique integer value identifying this inbound route. (required)
         :type id: int
@@ -4545,7 +3397,7 @@ class EmailApi:
     ) -> RESTResponseType:
         """email_inbound_routes_retrieve
 
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        Inbound mail is not offered. Routes saved earlier stay readable.
 
         :param id: A unique integer value identifying this inbound route. (required)
         :type id: int
@@ -4670,10 +3522,10 @@ class EmailApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Dict[str, object]:
+    ) -> EmailMessageDetail:
         """email_messages_retrieve
 
-        Look up a single message via Postal v3 legacy API using the server's own token.
+        Show what happened to one message.
 
         :param message_id: (required)
         :type message_id: str
@@ -4708,7 +3560,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Dict[str, object]",
+            '200': "EmailMessageDetail",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4737,10 +3589,10 @@ class EmailApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Dict[str, object]]:
+    ) -> ApiResponse[EmailMessageDetail]:
         """email_messages_retrieve
 
-        Look up a single message via Postal v3 legacy API using the server's own token.
+        Show what happened to one message.
 
         :param message_id: (required)
         :type message_id: str
@@ -4775,7 +3627,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Dict[str, object]",
+            '200': "EmailMessageDetail",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4807,7 +3659,7 @@ class EmailApi:
     ) -> RESTResponseType:
         """email_messages_retrieve
 
-        Look up a single message via Postal v3 legacy API using the server's own token.
+        Show what happened to one message.
 
         :param message_id: (required)
         :type message_id: str
@@ -4842,7 +3694,7 @@ class EmailApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Dict[str, object]",
+            '200': "EmailMessageDetail",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6026,6 +4878,7 @@ class EmailApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "EmailSendResponse",
+            '503': "EmailSendFailure",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6092,6 +4945,7 @@ class EmailApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "EmailSendResponse",
+            '503': "EmailSendFailure",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6158,6 +5012,7 @@ class EmailApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "EmailSendResponse",
+            '503': "EmailSendFailure",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7640,530 +6495,6 @@ class EmailApi:
 
 
     @validate_call
-    def email_services_dedicated_ip_create(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this email service.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> EmailService:
-        """email_services_dedicated_ip_create
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this email service. (required)
-        :type id: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_services_dedicated_ip_create_serialize(
-            id=id,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "EmailService",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def email_services_dedicated_ip_create_with_http_info(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this email service.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[EmailService]:
-        """email_services_dedicated_ip_create
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this email service. (required)
-        :type id: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_services_dedicated_ip_create_serialize(
-            id=id,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "EmailService",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def email_services_dedicated_ip_create_without_preload_content(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this email service.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """email_services_dedicated_ip_create
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this email service. (required)
-        :type id: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_services_dedicated_ip_create_serialize(
-            id=id,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "EmailService",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _email_services_dedicated_ip_create_serialize(
-        self,
-        id,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if id is not None:
-            _path_params['id'] = id
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'tokenAuth', 
-            'cookieAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/api/email/services/{id}/dedicated_ip/',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def email_services_dedicated_ip_destroy(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this email service.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> EmailService:
-        """email_services_dedicated_ip_destroy
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this email service. (required)
-        :type id: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_services_dedicated_ip_destroy_serialize(
-            id=id,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "EmailService",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def email_services_dedicated_ip_destroy_with_http_info(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this email service.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[EmailService]:
-        """email_services_dedicated_ip_destroy
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this email service. (required)
-        :type id: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_services_dedicated_ip_destroy_serialize(
-            id=id,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "EmailService",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def email_services_dedicated_ip_destroy_without_preload_content(
-        self,
-        id: Annotated[StrictInt, Field(description="A unique integer value identifying this email service.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """email_services_dedicated_ip_destroy
-
-        Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-        :param id: A unique integer value identifying this email service. (required)
-        :type id: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._email_services_dedicated_ip_destroy_serialize(
-            id=id,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "EmailService",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _email_services_dedicated_ip_destroy_serialize(
-        self,
-        id,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if id is not None:
-            _path_params['id'] = id
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'tokenAuth', 
-            'cookieAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='DELETE',
-            resource_path='/api/email/services/{id}/dedicated_ip/',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def email_services_domains_create(
         self,
         service_pk: StrictInt,
@@ -9002,6 +7333,7 @@ class EmailApi:
         service_pk: StrictInt,
         page: Annotated[Optional[StrictInt], Field(description="Page number, starting at 1.")] = None,
         per_page: Annotated[Optional[StrictInt], Field(description="Page size, capped at 200; defaults to 50.")] = None,
+        recipient: Annotated[Optional[StrictStr], Field(description="Show only recipients whose address contains this text.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9017,7 +7349,7 @@ class EmailApi:
     ) -> EmailMessageList:
         """email_services_messages_retrieve
 
-        List recently observed messages for a customer's email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
+        List the messages an email service sent in the last 90 days, one row per recipient.
 
         :param service_pk: (required)
         :type service_pk: int
@@ -9025,6 +7357,8 @@ class EmailApi:
         :type page: int
         :param per_page: Page size, capped at 200; defaults to 50.
         :type per_page: int
+        :param recipient: Show only recipients whose address contains this text.
+        :type recipient: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -9051,6 +7385,7 @@ class EmailApi:
             service_pk=service_pk,
             page=page,
             per_page=per_page,
+            recipient=recipient,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -9077,6 +7412,7 @@ class EmailApi:
         service_pk: StrictInt,
         page: Annotated[Optional[StrictInt], Field(description="Page number, starting at 1.")] = None,
         per_page: Annotated[Optional[StrictInt], Field(description="Page size, capped at 200; defaults to 50.")] = None,
+        recipient: Annotated[Optional[StrictStr], Field(description="Show only recipients whose address contains this text.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9092,7 +7428,7 @@ class EmailApi:
     ) -> ApiResponse[EmailMessageList]:
         """email_services_messages_retrieve
 
-        List recently observed messages for a customer's email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
+        List the messages an email service sent in the last 90 days, one row per recipient.
 
         :param service_pk: (required)
         :type service_pk: int
@@ -9100,6 +7436,8 @@ class EmailApi:
         :type page: int
         :param per_page: Page size, capped at 200; defaults to 50.
         :type per_page: int
+        :param recipient: Show only recipients whose address contains this text.
+        :type recipient: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -9126,6 +7464,7 @@ class EmailApi:
             service_pk=service_pk,
             page=page,
             per_page=per_page,
+            recipient=recipient,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -9152,6 +7491,7 @@ class EmailApi:
         service_pk: StrictInt,
         page: Annotated[Optional[StrictInt], Field(description="Page number, starting at 1.")] = None,
         per_page: Annotated[Optional[StrictInt], Field(description="Page size, capped at 200; defaults to 50.")] = None,
+        recipient: Annotated[Optional[StrictStr], Field(description="Show only recipients whose address contains this text.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9167,7 +7507,7 @@ class EmailApi:
     ) -> RESTResponseType:
         """email_services_messages_retrieve
 
-        List recently observed messages for a customer's email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
+        List the messages an email service sent in the last 90 days, one row per recipient.
 
         :param service_pk: (required)
         :type service_pk: int
@@ -9175,6 +7515,8 @@ class EmailApi:
         :type page: int
         :param per_page: Page size, capped at 200; defaults to 50.
         :type per_page: int
+        :param recipient: Show only recipients whose address contains this text.
+        :type recipient: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -9201,6 +7543,7 @@ class EmailApi:
             service_pk=service_pk,
             page=page,
             per_page=per_page,
+            recipient=recipient,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -9222,6 +7565,7 @@ class EmailApi:
         service_pk,
         page,
         per_page,
+        recipient,
         _request_auth,
         _content_type,
         _headers,
@@ -9253,6 +7597,10 @@ class EmailApi:
         if per_page is not None:
             
             _query_params.append(('per_page', per_page))
+            
+        if recipient is not None:
+            
+            _query_params.append(('recipient', recipient))
             
         # process the header parameters
         # process the form parameters

@@ -18,9 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List
 from pidginhost_sdk.models.mode_enum import ModeEnum
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,11 +31,11 @@ class InboundRoute(BaseModel):
     """ # noqa: E501
     id: StrictInt
     domain: StrictInt
-    pattern: Annotated[str, Field(strict=True, max_length=128)]
+    pattern: StrictStr
     mode: ModeEnum
-    webhook_url: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
-    forward_to: Optional[Annotated[str, Field(strict=True, max_length=254)]] = None
-    active: Optional[StrictBool] = None
+    webhook_url: StrictStr
+    forward_to: StrictStr
+    active: StrictBool
     created_at: StrictStr
     __properties: ClassVar[List[str]] = ["id", "domain", "pattern", "mode", "webhook_url", "forward_to", "active", "created_at"]
 
@@ -73,10 +72,20 @@ class InboundRoute(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
             "domain",
+            "pattern",
+            "mode",
+            "webhook_url",
+            "forward_to",
+            "active",
             "created_at",
         ])
 

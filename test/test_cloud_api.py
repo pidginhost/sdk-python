@@ -75,6 +75,12 @@ class TestCloudApi(unittest.TestCase):
         """
         pass
 
+    def test_cloud_buckets_retry_provision_create(self) -> None:
+        """Test case for cloud_buckets_retry_provision_create
+
+        """
+        pass
+
     def test_cloud_buckets_visibility_create(self) -> None:
         """Test case for cloud_buckets_visibility_create
 

@@ -51,6 +51,9 @@ class TestInboundRoute(unittest.TestCase):
                 domain = 56,
                 pattern = '',
                 mode = 'webhook',
+                webhook_url = '',
+                forward_to = '',
+                active = True,
                 created_at = '',
         )
         """

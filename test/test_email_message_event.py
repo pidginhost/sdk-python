@@ -15,10 +15,10 @@
 
 import unittest
 
-from pidginhost_sdk.models.inbound_route_create_request import InboundRouteCreateRequest
+from pidginhost_sdk.models.email_message_event import EmailMessageEvent
 
-class TestInboundRouteCreateRequest(unittest.TestCase):
-    """InboundRouteCreateRequest unit test stubs"""
+class TestEmailMessageEvent(unittest.TestCase):
+    """EmailMessageEvent unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,30 +26,36 @@ class TestInboundRouteCreateRequest(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> InboundRouteCreateRequest:
-        """Test InboundRouteCreateRequest
+    def make_instance(self, include_optional) -> EmailMessageEvent:
+        """Test EmailMessageEvent
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `InboundRouteCreateRequest`
+        # uncomment below to create an instance of `EmailMessageEvent`
         """
-        model = InboundRouteCreateRequest()
+        model = EmailMessageEvent()
         if include_optional:
-            return InboundRouteCreateRequest(
-                pattern = '0',
-                mode = 'webhook',
-                webhook_url = '',
-                forward_to = ''
+            return EmailMessageEvent(
+                status = 'accepted',
+                time = '',
+                bounce_type = 'hard',
+                classification = '',
+                response_code = 56,
+                response_text = ''
             )
         else:
-            return InboundRouteCreateRequest(
-                pattern = '0',
-                mode = 'webhook',
+            return EmailMessageEvent(
+                status = 'accepted',
+                time = '',
+                bounce_type = 'hard',
+                classification = '',
+                response_code = 56,
+                response_text = '',
         )
         """
 
-    def testInboundRouteCreateRequest(self):
-        """Test InboundRouteCreateRequest"""
+    def testEmailMessageEvent(self):
+        """Test EmailMessageEvent"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

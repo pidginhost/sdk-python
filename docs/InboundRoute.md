@@ -7,11 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  | [readonly] 
 **domain** | **int** |  | [readonly] 
-**pattern** | **str** |  | 
-**mode** | [**ModeEnum**](ModeEnum.md) |  | 
-**webhook_url** | **str** |  | [optional] 
-**forward_to** | **str** |  | [optional] 
-**active** | **bool** |  | [optional] 
+**pattern** | **str** |  | [readonly] 
+**mode** | [**ModeEnum**](ModeEnum.md) |  | [readonly] 
+**webhook_url** | **str** |  | [readonly] 
+**forward_to** | **str** |  | [readonly] 
+**active** | **bool** |  | [readonly] 
 **created_at** | **str** |  | [readonly] 
 
 ## Example

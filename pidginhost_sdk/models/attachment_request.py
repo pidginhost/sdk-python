@@ -29,9 +29,9 @@ class AttachmentRequest(BaseModel):
     """
     AttachmentRequest
     """ # noqa: E501
-    name: Annotated[str, Field(min_length=1, strict=True)]
-    content_type: Annotated[str, Field(min_length=1, strict=True)]
-    data: Annotated[str, Field(min_length=1, strict=True)]
+    name: Annotated[str, Field(min_length=1, strict=True, max_length=255)]
+    content_type: Annotated[str, Field(min_length=1, strict=True, max_length=255)]
+    data: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The file, encoded in base64.")
     __properties: ClassVar[List[str]] = ["name", "content_type", "data"]
 
     model_config = ConfigDict(

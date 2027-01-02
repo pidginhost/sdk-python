@@ -21,13 +21,14 @@ from typing_extensions import Self
 
 class EmailSendResponseStatusEnum(str, Enum):
     """
-    * `queued` - queued
+    * `queued` - queued * `partial` - partial
     """
 
     """
     allowed enum values
     """
     QUEUED = 'queued'
+    PARTIAL = 'partial'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

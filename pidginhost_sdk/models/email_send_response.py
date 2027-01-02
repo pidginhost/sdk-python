@@ -18,9 +18,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List
 from pidginhost_sdk.models.email_send_response_status_enum import EmailSendResponseStatusEnum
+from pidginhost_sdk.models.sent_message import SentMessage
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,10 +30,11 @@ class EmailSendResponse(BaseModel):
     """
     EmailSendResponse
     """ # noqa: E501
-    message_id: Optional[Any]
+    message_id: StrictStr = Field(description="Id of the message to the first recipient.")
     queued_at: StrictStr
-    status: EmailSendResponseStatusEnum
-    __properties: ClassVar[List[str]] = ["message_id", "queued_at", "status"]
+    status: EmailSendResponseStatusEnum = Field(description="Partial means that some recipients were refused. See messages.  * `queued` - queued * `partial` - partial")
+    messages: List[SentMessage]
+    __properties: ClassVar[List[str]] = ["message_id", "queued_at", "status", "messages"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,11 +75,12 @@ class EmailSendResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if message_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.message_id is None and "message_id" in self.model_fields_set:
-            _dict['message_id'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of each item in messages (list)
+        _items = []
+        if self.messages:
+            for _item_messages in self.messages:
+                _items.append(_item_messages.to_dict() if _item_messages is not None else None)
+            _dict['messages'] = _items
         return _dict
 
     @classmethod
@@ -92,7 +95,8 @@ class EmailSendResponse(BaseModel):
         _obj = cls.model_validate({
             "message_id": obj.get("message_id"),
             "queued_at": obj.get("queued_at"),
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "messages": [SentMessage.from_dict(_item) for _item in obj["messages"]] if obj.get("messages") is not None else None
         })
         return _obj
 

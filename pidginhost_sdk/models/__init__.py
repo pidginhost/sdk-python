@@ -23,6 +23,7 @@ from pidginhost_sdk.models.activate_free_dns_response import ActivateFreeDNSResp
 from pidginhost_sdk.models.activate_static_release_request import ActivateStaticReleaseRequest
 from pidginhost_sdk.models.activity_log_entry import ActivityLogEntry
 from pidginhost_sdk.models.activity_log_response import ActivityLogResponse
+from pidginhost_sdk.models.add_external_domain_request import AddExternalDomainRequest
 from pidginhost_sdk.models.add_server_response import AddServerResponse
 from pidginhost_sdk.models.add_static_name_request import AddStaticNameRequest
 from pidginhost_sdk.models.add_static_site_request import AddStaticSiteRequest
@@ -40,6 +41,7 @@ from pidginhost_sdk.models.attach_volume_request import AttachVolumeRequest
 from pidginhost_sdk.models.attachment_request import AttachmentRequest
 from pidginhost_sdk.models.blank_enum import BlankEnum
 from pidginhost_sdk.models.boot_iso import BootISO
+from pidginhost_sdk.models.bounce_type_enum import BounceTypeEnum
 from pidginhost_sdk.models.bucket import Bucket
 from pidginhost_sdk.models.bucket_busy import BucketBusy
 from pidginhost_sdk.models.bucket_cancel_response import BucketCancelResponse
@@ -134,9 +136,13 @@ from pidginhost_sdk.models.domain_request import DomainRequest
 from pidginhost_sdk.models.eligible_vm import EligibleVM
 from pidginhost_sdk.models.eligible_vms_response import EligibleVMsResponse
 from pidginhost_sdk.models.email_history import EmailHistory
+from pidginhost_sdk.models.email_message_detail import EmailMessageDetail
+from pidginhost_sdk.models.email_message_event import EmailMessageEvent
 from pidginhost_sdk.models.email_message_list import EmailMessageList
+from pidginhost_sdk.models.email_message_status_enum import EmailMessageStatusEnum
 from pidginhost_sdk.models.email_message_summary import EmailMessageSummary
 from pidginhost_sdk.models.email_reputation import EmailReputation
+from pidginhost_sdk.models.email_send_failure import EmailSendFailure
 from pidginhost_sdk.models.email_send_response import EmailSendResponse
 from pidginhost_sdk.models.email_send_response_status_enum import EmailSendResponseStatusEnum
 from pidginhost_sdk.models.email_service import EmailService
@@ -144,6 +150,8 @@ from pidginhost_sdk.models.email_stats import EmailStats
 from pidginhost_sdk.models.encryption_mode_enum import EncryptionModeEnum
 from pidginhost_sdk.models.encryption_reason_code_enum import EncryptionReasonCodeEnum
 from pidginhost_sdk.models.expiring_domain import ExpiringDomain
+from pidginhost_sdk.models.external_domain import ExternalDomain
+from pidginhost_sdk.models.external_domain_status_enum import ExternalDomainStatusEnum
 from pidginhost_sdk.models.feature_upgrade_request import FeatureUpgradeRequest
 from pidginhost_sdk.models.feature_upgrade_response import FeatureUpgradeResponse
 from pidginhost_sdk.models.features_enum import FeaturesEnum
@@ -238,8 +246,6 @@ from pidginhost_sdk.models.hosting_upgrade_options import HostingUpgradeOptions
 from pidginhost_sdk.models.hosting_usage import HostingUsage
 from pidginhost_sdk.models.hosting_usage_metric import HostingUsageMetric
 from pidginhost_sdk.models.inbound_route import InboundRoute
-from pidginhost_sdk.models.inbound_route_create_request import InboundRouteCreateRequest
-from pidginhost_sdk.models.inbound_route_write_response import InboundRouteWriteResponse
 from pidginhost_sdk.models.invoice_detail import InvoiceDetail
 from pidginhost_sdk.models.invoice_list import InvoiceList
 from pidginhost_sdk.models.invoice_local_amounts import InvoiceLocalAmounts
@@ -356,7 +362,6 @@ from pidginhost_sdk.models.patched_gateway_network_update_request import Patched
 from pidginhost_sdk.models.patched_gateway_route_write_request import PatchedGatewayRouteWriteRequest
 from pidginhost_sdk.models.patched_gateway_update_request import PatchedGatewayUpdateRequest
 from pidginhost_sdk.models.patched_http_route_request import PatchedHTTPRouteRequest
-from pidginhost_sdk.models.patched_inbound_route_create_request import PatchedInboundRouteCreateRequest
 from pidginhost_sdk.models.patched_k8s_port_forward_request import PatchedK8sPortForwardRequest
 from pidginhost_sdk.models.patched_lb_firewall_rule_request import PatchedLBFirewallRuleRequest
 from pidginhost_sdk.models.patched_private_network_update_request import PatchedPrivateNetworkUpdateRequest
@@ -397,6 +402,8 @@ from pidginhost_sdk.models.reason_enum import ReasonEnum
 from pidginhost_sdk.models.refusal_enum import RefusalEnum
 from pidginhost_sdk.models.reinstall_request import ReinstallRequest
 from pidginhost_sdk.models.reinstall_response import ReinstallResponse
+from pidginhost_sdk.models.remove_external_domain_request import RemoveExternalDomainRequest
+from pidginhost_sdk.models.remove_external_domain_response import RemoveExternalDomainResponse
 from pidginhost_sdk.models.remove_server_response import RemoveServerResponse
 from pidginhost_sdk.models.renew_domain_request import RenewDomainRequest
 from pidginhost_sdk.models.renew_domain_response import RenewDomainResponse
@@ -426,6 +433,8 @@ from pidginhost_sdk.models.scope_enum import ScopeEnum
 from pidginhost_sdk.models.send_request import SendRequest
 from pidginhost_sdk.models.sending_domain import SendingDomain
 from pidginhost_sdk.models.sending_domain_status_enum import SendingDomainStatusEnum
+from pidginhost_sdk.models.sent_message import SentMessage
+from pidginhost_sdk.models.sent_message_status_enum import SentMessageStatusEnum
 from pidginhost_sdk.models.server import Server
 from pidginhost_sdk.models.server_add_request import ServerAddRequest
 from pidginhost_sdk.models.server_add_response import ServerAddResponse
@@ -505,7 +514,6 @@ from pidginhost_sdk.models.tier_enum import TierEnum
 from pidginhost_sdk.models.toggle_auto_payment_response import ToggleAutoPaymentResponse
 from pidginhost_sdk.models.toggle_cloud_vm_access_request import ToggleCloudVMAccessRequest
 from pidginhost_sdk.models.toggle_cloud_vm_access_response import ToggleCloudVMAccessResponse
-from pidginhost_sdk.models.toggle_inbound_request import ToggleInboundRequest
 from pidginhost_sdk.models.transfer_ro_domain_request import TransferRoDomainRequest
 from pidginhost_sdk.models.transfer_ro_domain_response import TransferRoDomainResponse
 from pidginhost_sdk.models.udp_route import UDPRoute

@@ -31,9 +31,9 @@ class SendRequest(BaseModel):
     SendRequest
     """ # noqa: E501
     from_address: Annotated[str, Field(min_length=1, strict=True)]
-    to: Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(min_length=1)]
-    cc: Optional[List[Annotated[str, Field(min_length=1, strict=True)]]] = None
-    bcc: Optional[List[Annotated[str, Field(min_length=1, strict=True)]]] = None
+    to: Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(min_length=1, max_length=50)]
+    cc: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(max_length=50)]] = None
+    bcc: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(max_length=50)]] = None
     reply_to: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     subject: Annotated[str, Field(min_length=1, strict=True, max_length=998)]
     html_body: Optional[StrictStr] = None

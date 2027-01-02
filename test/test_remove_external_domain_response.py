@@ -15,10 +15,10 @@
 
 import unittest
 
-from pidginhost_sdk.models.inbound_route_write_response import InboundRouteWriteResponse
+from pidginhost_sdk.models.remove_external_domain_response import RemoveExternalDomainResponse
 
-class TestInboundRouteWriteResponse(unittest.TestCase):
-    """InboundRouteWriteResponse unit test stubs"""
+class TestRemoveExternalDomainResponse(unittest.TestCase):
+    """RemoveExternalDomainResponse unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,38 +26,26 @@ class TestInboundRouteWriteResponse(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> InboundRouteWriteResponse:
-        """Test InboundRouteWriteResponse
+    def make_instance(self, include_optional) -> RemoveExternalDomainResponse:
+        """Test RemoveExternalDomainResponse
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `InboundRouteWriteResponse`
+        # uncomment below to create an instance of `RemoveExternalDomainResponse`
         """
-        model = InboundRouteWriteResponse()
+        model = RemoveExternalDomainResponse()
         if include_optional:
-            return InboundRouteWriteResponse(
-                id = 56,
-                domain = 56,
-                pattern = '',
-                mode = 'webhook',
-                webhook_url = '',
-                forward_to = '',
-                active = True,
-                created_at = '',
-                webhook_secret = ''
+            return RemoveExternalDomainResponse(
+                message = ''
             )
         else:
-            return InboundRouteWriteResponse(
-                id = 56,
-                domain = 56,
-                pattern = '',
-                mode = 'webhook',
-                created_at = '',
+            return RemoveExternalDomainResponse(
+                message = '',
         )
         """
 
-    def testInboundRouteWriteResponse(self):
-        """Test InboundRouteWriteResponse"""
+    def testRemoveExternalDomainResponse(self):
+        """Test RemoveExternalDomainResponse"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

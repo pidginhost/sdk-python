@@ -29,7 +29,7 @@ class SandboxAddressRequest(BaseModel):
     """
     SandboxAddressRequest
     """ # noqa: E501
-    address: Annotated[str, Field(min_length=1, strict=True, max_length=254)]
+    address: Annotated[str, Field(min_length=1, strict=True)]
     __properties: ClassVar[List[str]] = ["address"]
 
     model_config = ConfigDict(

@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
+from pidginhost_sdk.models.email_message_status_enum import EmailMessageStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,9 +30,11 @@ class EmailMessageSummary(BaseModel):
     EmailMessageSummary
     """ # noqa: E501
     message_id: StrictStr
-    status: StrictStr
+    recipient: StrictStr
+    status: EmailMessageStatusEnum
+    reason: StrictStr = Field(description="Why the message is delayed or was not delivered. Empty otherwise.")
     last_event_at: StrictStr
-    __properties: ClassVar[List[str]] = ["message_id", "status", "last_event_at"]
+    __properties: ClassVar[List[str]] = ["message_id", "recipient", "status", "reason", "last_event_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,7 +88,9 @@ class EmailMessageSummary(BaseModel):
 
         _obj = cls.model_validate({
             "message_id": obj.get("message_id"),
+            "recipient": obj.get("recipient"),
             "status": obj.get("status"),
+            "reason": obj.get("reason"),
             "last_event_at": obj.get("last_event_at")
         })
         return _obj

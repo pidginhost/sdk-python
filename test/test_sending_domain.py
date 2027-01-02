@@ -43,11 +43,16 @@ class TestSendingDomain(unittest.TestCase):
                 use_inbound = True,
                 dkim_selector = '',
                 dkim_record = '',
+                dkim_previous_selector = '',
+                dkim_previous_retire_at = '',
+                return_path_record = '',
                 spf_record = '',
                 dmarc_record = '',
                 verified_at = '',
                 last_check_at = '',
-                last_check_errors = None
+                last_check_errors = [
+                    ''
+                    ]
             )
         else:
             return SendingDomain(
@@ -58,11 +63,16 @@ class TestSendingDomain(unittest.TestCase):
                 use_inbound = True,
                 dkim_selector = '',
                 dkim_record = '',
+                dkim_previous_selector = '',
+                dkim_previous_retire_at = '',
+                return_path_record = '',
                 spf_record = '',
                 dmarc_record = '',
                 verified_at = '',
                 last_check_at = '',
-                last_check_errors = None,
+                last_check_errors = [
+                    ''
+                    ],
         )
         """
 

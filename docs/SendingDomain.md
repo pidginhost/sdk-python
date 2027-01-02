@@ -11,12 +11,15 @@ Name | Type | Description | Notes
 **dns_source** | [**DnsSourceEnum**](DnsSourceEnum.md) |  | [readonly] 
 **use_inbound** | **bool** |  | [readonly] 
 **dkim_selector** | **str** |  | [readonly] 
-**dkim_record** | **str** |  | [readonly] 
-**spf_record** | **str** |  | [readonly] 
-**dmarc_record** | **str** |  | [readonly] 
+**dkim_record** | **str** | Required. TXT value for &lt;dkim_selector&gt;._domainkey.&lt;name&gt;. | [readonly] 
+**dkim_previous_selector** | **str** |  | [readonly] 
+**dkim_previous_retire_at** | **str** |  | [readonly] 
+**return_path_record** | **str** | Required. CNAME target for psrp.&lt;name&gt;. | [readonly] 
+**spf_record** | **str** | Always empty. Keep your own SPF record as it is. | [readonly] 
+**dmarc_record** | **str** | Optional. TXT value for _dmarc.&lt;name&gt; if neither it nor a parent domain has a DMARC policy. | [readonly] 
 **verified_at** | **str** |  | [readonly] 
 **last_check_at** | **str** |  | [readonly] 
-**last_check_errors** | **object** |  | [readonly] 
+**last_check_errors** | **List[str]** |  | [readonly] 
 
 ## Example
 

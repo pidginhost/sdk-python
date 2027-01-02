@@ -36,15 +36,27 @@ class TestEmailSendResponse(unittest.TestCase):
         model = EmailSendResponse()
         if include_optional:
             return EmailSendResponse(
-                message_id = None,
+                message_id = '',
                 queued_at = '',
-                status = 'queued'
+                status = 'queued',
+                messages = [
+                    pidginhost_sdk.models.sent_message.SentMessage(
+                        address = '', 
+                        message_id = '', 
+                        status = null, )
+                    ]
             )
         else:
             return EmailSendResponse(
-                message_id = None,
+                message_id = '',
                 queued_at = '',
                 status = 'queued',
+                messages = [
+                    pidginhost_sdk.models.sent_message.SentMessage(
+                        address = '', 
+                        message_id = '', 
+                        status = null, )
+                    ],
         )
         """
 

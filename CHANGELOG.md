@@ -5,6 +5,56 @@ All notable changes to the PidginHost Python SDK are documented here.
 This SDK is auto-generated from the [PidginHost API schema](https://www.pidginhost.com/api/schema/).
 Version bumps reflect schema changes, not hand-written code changes.
 
+## v0.24.0
+
+### Added
+
+- `cloud_buckets_retry_provision_create` starts the creation of a failed
+  bucket again.
+- `freedns_dns_add_domain_create`, `freedns_dns_external_domains_list` and
+  `freedns_dns_remove_domain_create` manage DNS for domains registered
+  elsewhere.
+- `email_domains_destroy` deletes a sending domain.
+- `email_services_messages_retrieve` filters by `recipient`, and each message
+  shows its recipient and the reason of a failure.
+- `EmailSendResponse` has `messages`, the result for each recipient. Its
+  status is `partial` when some were refused.
+- HTTP 503 responses when sending email can include a result for each
+  recipient.
+- Sending domains show the previous DKIM selector and when you can remove
+  its DNS record.
+
+### Changed
+
+- **Breaking.** `email_messages_retrieve` returns `EmailMessageDetail` instead
+  of free-form data.
+- **Breaking.** `email_services_messages_retrieve` takes `recipient` before
+  `_request_timeout`. Pass the timeout by name.
+- **Breaking.** Email send results require `messages` and a string
+  `message_id` identifying the first recipient's message.
+- **Breaking.** Message summaries require `recipient` and `reason`, and
+  `status` must be a value from `EmailMessageStatusEnum`.
+- **Breaking.** Sending domains require `dkim_previous_selector`,
+  `return_path_record` and a nullable `dkim_previous_retire_at`.
+- **Breaking.** Sending domain checks now report `last_check_errors` as a
+  list of strings.
+- **Breaking.** Saved inbound routes require `webhook_url`, `forward_to` and
+  `active`.
+- **Breaking.** Email validation now limits each recipient list and the
+  length of attachment names and content types.
+- Publish the required return-path CNAME using `return_path_record` and
+  leave your SPF record unchanged.
+
+### Removed
+
+- **Breaking.** You can still read saved inbound routes, but the SDK no longer
+  includes `email_domains_inbound_routes_create`,
+  `email_inbound_routes_create`, `email_inbound_routes_partial_update`,
+  `email_inbound_routes_destroy` or `email_domains_toggle_inbound_create`.
+- **Breaking.** The dedicated sending IP calls
+  `email_services_dedicated_ip_create` and
+  `email_services_dedicated_ip_destroy` are gone.
+
 ## v0.23.0
 
 ### Added

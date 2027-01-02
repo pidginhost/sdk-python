@@ -18,28 +18,24 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
-from pidginhost_sdk.models.mode_enum import ModeEnum
+from pidginhost_sdk.models.external_domain_status_enum import ExternalDomainStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class InboundRouteWriteResponse(BaseModel):
+class ExternalDomain(BaseModel):
     """
-    InboundRouteWriteResponse
+    ExternalDomain
     """ # noqa: E501
-    id: StrictInt
-    domain: StrictInt
-    pattern: Annotated[str, Field(strict=True, max_length=128)]
-    mode: ModeEnum
-    webhook_url: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
-    forward_to: Optional[Annotated[str, Field(strict=True, max_length=254)]] = None
-    active: Optional[StrictBool] = None
-    created_at: StrictStr
-    webhook_secret: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "domain", "pattern", "mode", "webhook_url", "forward_to", "active", "created_at", "webhook_secret"]
+    domain: StrictStr
+    status: ExternalDomainStatusEnum
+    nameservers: List[StrictStr] = Field(description="Set exactly these at the domain's registrar.")
+    txt_name: Optional[StrictStr] = Field(description="Name of the TXT record that also proves control.")
+    txt_value: Optional[StrictStr] = Field(description="Value of that TXT record.")
+    ends_at: Optional[StrictStr] = Field(description="When the domain is dropped if nothing changes. Null when it is in use.")
+    __properties: ClassVar[List[str]] = ["domain", "status", "nameservers", "txt_name", "txt_value", "ends_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -59,7 +55,7 @@ class InboundRouteWriteResponse(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of InboundRouteWriteResponse from a JSON string"""
+        """Create an instance of ExternalDomain from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -74,11 +70,17 @@ class InboundRouteWriteResponse(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
-            "id",
             "domain",
-            "created_at",
+            "status",
+            "nameservers",
+            "txt_name",
+            "txt_value",
+            "ends_at",
         ])
 
         _dict = self.model_dump(
@@ -86,11 +88,26 @@ class InboundRouteWriteResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if txt_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.txt_name is None and "txt_name" in self.model_fields_set:
+            _dict['txt_name'] = None
+
+        # set to None if txt_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.txt_value is None and "txt_value" in self.model_fields_set:
+            _dict['txt_value'] = None
+
+        # set to None if ends_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.ends_at is None and "ends_at" in self.model_fields_set:
+            _dict['ends_at'] = None
+
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of InboundRouteWriteResponse from a dict"""
+        """Create an instance of ExternalDomain from a dict"""
         if obj is None:
             return None
 
@@ -98,15 +115,12 @@ class InboundRouteWriteResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id"),
             "domain": obj.get("domain"),
-            "pattern": obj.get("pattern"),
-            "mode": obj.get("mode"),
-            "webhook_url": obj.get("webhook_url"),
-            "forward_to": obj.get("forward_to"),
-            "active": obj.get("active"),
-            "created_at": obj.get("created_at"),
-            "webhook_secret": obj.get("webhook_secret")
+            "status": obj.get("status"),
+            "nameservers": obj.get("nameservers"),
+            "txt_name": obj.get("txt_name"),
+            "txt_value": obj.get("txt_value"),
+            "ends_at": obj.get("ends_at")
         })
         return _obj
 

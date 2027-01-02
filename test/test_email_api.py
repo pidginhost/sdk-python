@@ -57,8 +57,8 @@ class TestEmailApi(unittest.TestCase):
         """
         pass
 
-    def test_email_domains_inbound_routes_create(self) -> None:
-        """Test case for email_domains_inbound_routes_create
+    def test_email_domains_destroy(self) -> None:
+        """Test case for email_domains_destroy
 
         """
         pass
@@ -87,38 +87,14 @@ class TestEmailApi(unittest.TestCase):
         """
         pass
 
-    def test_email_domains_toggle_inbound_create(self) -> None:
-        """Test case for email_domains_toggle_inbound_create
-
-        """
-        pass
-
     def test_email_domains_verify_create(self) -> None:
         """Test case for email_domains_verify_create
 
         """
         pass
 
-    def test_email_inbound_routes_create(self) -> None:
-        """Test case for email_inbound_routes_create
-
-        """
-        pass
-
-    def test_email_inbound_routes_destroy(self) -> None:
-        """Test case for email_inbound_routes_destroy
-
-        """
-        pass
-
     def test_email_inbound_routes_list(self) -> None:
         """Test case for email_inbound_routes_list
-
-        """
-        pass
-
-    def test_email_inbound_routes_partial_update(self) -> None:
-        """Test case for email_inbound_routes_partial_update
 
         """
         pass
@@ -191,18 +167,6 @@ class TestEmailApi(unittest.TestCase):
 
     def test_email_services_create(self) -> None:
         """Test case for email_services_create
-
-        """
-        pass
-
-    def test_email_services_dedicated_ip_create(self) -> None:
-        """Test case for email_services_dedicated_ip_create
-
-        """
-        pass
-
-    def test_email_services_dedicated_ip_destroy(self) -> None:
-        """Test case for email_services_dedicated_ip_destroy
 
         """
         pass

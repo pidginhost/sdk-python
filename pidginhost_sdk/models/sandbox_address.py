@@ -18,9 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +29,7 @@ class SandboxAddress(BaseModel):
     SandboxAddress
     """ # noqa: E501
     id: StrictInt
-    address: Annotated[str, Field(strict=True, max_length=254)]
+    address: StrictStr
     verified_at: Optional[StrictStr]
     created_at: StrictStr
     __properties: ClassVar[List[str]] = ["id", "address", "verified_at", "created_at"]

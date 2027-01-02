@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | 
 **content_type** | **str** |  | 
-**data** | **str** |  | 
+**data** | **str** | The file, encoded in base64. | 
 
 ## Example
 

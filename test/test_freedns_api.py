@@ -33,6 +33,12 @@ class TestFreednsApi(unittest.TestCase):
         """
         pass
 
+    def test_freedns_dns_add_domain_create(self) -> None:
+        """Test case for freedns_dns_add_domain_create
+
+        """
+        pass
+
     def test_freedns_dns_add_record_create(self) -> None:
         """Test case for freedns_dns_add_record_create
 
@@ -51,6 +57,12 @@ class TestFreednsApi(unittest.TestCase):
         """
         pass
 
+    def test_freedns_dns_external_domains_list(self) -> None:
+        """Test case for freedns_dns_external_domains_list
+
+        """
+        pass
+
     def test_freedns_dns_list(self) -> None:
         """Test case for freedns_dns_list
 
@@ -59,6 +71,12 @@ class TestFreednsApi(unittest.TestCase):
 
     def test_freedns_dns_records_list(self) -> None:
         """Test case for freedns_dns_records_list
+
+        """
+        pass
+
+    def test_freedns_dns_remove_domain_create(self) -> None:
+        """Test case for freedns_dns_remove_domain_create
 
         """
         pass

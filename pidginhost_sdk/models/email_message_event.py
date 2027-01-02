@@ -18,18 +18,31 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from pidginhost_sdk.models.email_message_status_enum import EmailMessageStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class ToggleInboundRequest(BaseModel):
+class EmailMessageEvent(BaseModel):
     """
-    ToggleInboundRequest
+    EmailMessageEvent
     """ # noqa: E501
-    enable: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["enable"]
+    status: EmailMessageStatusEnum
+    time: StrictStr
+    bounce_type: StrictStr
+    classification: StrictStr
+    response_code: Optional[StrictInt]
+    response_text: StrictStr
+    __properties: ClassVar[List[str]] = ["status", "time", "bounce_type", "classification", "response_code", "response_text"]
+
+    @field_validator('bounce_type')
+    def bounce_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['hard', 'soft', '']):
+            raise ValueError("must be one of enum values ('hard', 'soft', '')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -49,7 +62,7 @@ class ToggleInboundRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ToggleInboundRequest from a JSON string"""
+        """Create an instance of EmailMessageEvent from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -61,8 +74,16 @@ class ToggleInboundRequest(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "bounce_type",
+            "classification",
+            "response_code",
+            "response_text",
         ])
 
         _dict = self.model_dump(
@@ -70,11 +91,16 @@ class ToggleInboundRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if response_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.response_code is None and "response_code" in self.model_fields_set:
+            _dict['response_code'] = None
+
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ToggleInboundRequest from a dict"""
+        """Create an instance of EmailMessageEvent from a dict"""
         if obj is None:
             return None
 
@@ -82,7 +108,12 @@ class ToggleInboundRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "enable": obj.get("enable")
+            "status": obj.get("status"),
+            "time": obj.get("time"),
+            "bounce_type": obj.get("bounce_type"),
+            "classification": obj.get("classification"),
+            "response_code": obj.get("response_code"),
+            "response_text": obj.get("response_text")
         })
         return _obj
 

@@ -18,23 +18,20 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
-from pidginhost_sdk.models.mode_enum import ModeEnum
+from pidginhost_sdk.models.sent_message import SentMessage
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class InboundRouteCreateRequest(BaseModel):
+class EmailSendFailure(BaseModel):
     """
-    InboundRouteCreateRequest
+    EmailSendFailure
     """ # noqa: E501
-    pattern: Annotated[str, Field(min_length=1, strict=True, max_length=128)]
-    mode: ModeEnum
-    webhook_url: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
-    forward_to: Optional[Annotated[str, Field(strict=True, max_length=254)]] = None
-    __properties: ClassVar[List[str]] = ["pattern", "mode", "webhook_url", "forward_to"]
+    message: StrictStr
+    messages: Optional[List[SentMessage]] = None
+    __properties: ClassVar[List[str]] = ["message", "messages"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -54,7 +51,7 @@ class InboundRouteCreateRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of InboundRouteCreateRequest from a JSON string"""
+        """Create an instance of EmailSendFailure from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -75,11 +72,17 @@ class InboundRouteCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in messages (list)
+        _items = []
+        if self.messages:
+            for _item_messages in self.messages:
+                _items.append(_item_messages.to_dict() if _item_messages is not None else None)
+            _dict['messages'] = _items
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of InboundRouteCreateRequest from a dict"""
+        """Create an instance of EmailSendFailure from a dict"""
         if obj is None:
             return None
 
@@ -87,10 +90,8 @@ class InboundRouteCreateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "pattern": obj.get("pattern"),
-            "mode": obj.get("mode"),
-            "webhook_url": obj.get("webhook_url"),
-            "forward_to": obj.get("forward_to")
+            "message": obj.get("message"),
+            "messages": [SentMessage.from_dict(_item) for _item in obj["messages"]] if obj.get("messages") is not None else None
         })
         return _obj
 

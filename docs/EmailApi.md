@@ -9,17 +9,13 @@ Method | HTTP request | Description
 [**email_api_credentials_list**](EmailApi.md#email_api_credentials_list) | **GET** /api/email/api_credentials/ | 
 [**email_api_credentials_retrieve**](EmailApi.md#email_api_credentials_retrieve) | **GET** /api/email/api_credentials/{id}/ | 
 [**email_domains_create**](EmailApi.md#email_domains_create) | **POST** /api/email/domains/ | 
-[**email_domains_inbound_routes_create**](EmailApi.md#email_domains_inbound_routes_create) | **POST** /api/email/domains/{domain_pk}/inbound_routes/ | 
+[**email_domains_destroy**](EmailApi.md#email_domains_destroy) | **DELETE** /api/email/domains/{id}/ | 
 [**email_domains_inbound_routes_list**](EmailApi.md#email_domains_inbound_routes_list) | **GET** /api/email/domains/{domain_pk}/inbound_routes/ | 
 [**email_domains_list**](EmailApi.md#email_domains_list) | **GET** /api/email/domains/ | 
 [**email_domains_retrieve**](EmailApi.md#email_domains_retrieve) | **GET** /api/email/domains/{id}/ | 
 [**email_domains_rotate_dkim_create**](EmailApi.md#email_domains_rotate_dkim_create) | **POST** /api/email/domains/{id}/rotate_dkim/ | 
-[**email_domains_toggle_inbound_create**](EmailApi.md#email_domains_toggle_inbound_create) | **POST** /api/email/domains/{id}/toggle_inbound/ | 
 [**email_domains_verify_create**](EmailApi.md#email_domains_verify_create) | **POST** /api/email/domains/{id}/verify/ | 
-[**email_inbound_routes_create**](EmailApi.md#email_inbound_routes_create) | **POST** /api/email/inbound_routes/ | 
-[**email_inbound_routes_destroy**](EmailApi.md#email_inbound_routes_destroy) | **DELETE** /api/email/inbound_routes/{id}/ | 
 [**email_inbound_routes_list**](EmailApi.md#email_inbound_routes_list) | **GET** /api/email/inbound_routes/ | 
-[**email_inbound_routes_partial_update**](EmailApi.md#email_inbound_routes_partial_update) | **PATCH** /api/email/inbound_routes/{id}/ | 
 [**email_inbound_routes_retrieve**](EmailApi.md#email_inbound_routes_retrieve) | **GET** /api/email/inbound_routes/{id}/ | 
 [**email_messages_retrieve**](EmailApi.md#email_messages_retrieve) | **GET** /api/email/messages/{message_id}/ | 
 [**email_sandbox_addresses_create**](EmailApi.md#email_sandbox_addresses_create) | **POST** /api/email/sandbox_addresses/ | 
@@ -32,8 +28,6 @@ Method | HTTP request | Description
 [**email_services_cancel_create**](EmailApi.md#email_services_cancel_create) | **POST** /api/email/services/{id}/cancel/ | 
 [**email_services_change_tier_partial_update**](EmailApi.md#email_services_change_tier_partial_update) | **PATCH** /api/email/services/{id}/change_tier/ | 
 [**email_services_create**](EmailApi.md#email_services_create) | **POST** /api/email/services/ | 
-[**email_services_dedicated_ip_create**](EmailApi.md#email_services_dedicated_ip_create) | **POST** /api/email/services/{id}/dedicated_ip/ | 
-[**email_services_dedicated_ip_destroy**](EmailApi.md#email_services_dedicated_ip_destroy) | **DELETE** /api/email/services/{id}/dedicated_ip/ | 
 [**email_services_domains_create**](EmailApi.md#email_services_domains_create) | **POST** /api/email/services/{service_pk}/domains/ | 
 [**email_services_domains_list**](EmailApi.md#email_services_domains_list) | **GET** /api/email/services/{service_pk}/domains/ | 
 [**email_services_list**](EmailApi.md#email_services_list) | **GET** /api/email/services/ | 
@@ -496,8 +490,8 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **email_domains_inbound_routes_create**
-> InboundRouteWriteResponse email_domains_inbound_routes_create(domain_pk, inbound_route_create_request)
+# **email_domains_destroy**
+> email_domains_destroy(id)
 
 Intersect the beta gate and IAM with the configured API permissions.
 
@@ -513,8 +507,6 @@ the same intersection.
 
 ```python
 import pidginhost_sdk
-from pidginhost_sdk.models.inbound_route_create_request import InboundRouteCreateRequest
-from pidginhost_sdk.models.inbound_route_write_response import InboundRouteWriteResponse
 from pidginhost_sdk.rest import ApiException
 from pprint import pprint
 
@@ -545,15 +537,12 @@ configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
 with pidginhost_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = pidginhost_sdk.EmailApi(api_client)
-    domain_pk = 56 # int | 
-    inbound_route_create_request = pidginhost_sdk.InboundRouteCreateRequest() # InboundRouteCreateRequest | 
+    id = 56 # int | A unique integer value identifying this sending domain.
 
     try:
-        api_response = api_instance.email_domains_inbound_routes_create(domain_pk, inbound_route_create_request)
-        print("The response of EmailApi->email_domains_inbound_routes_create:\n")
-        pprint(api_response)
+        api_instance.email_domains_destroy(id)
     except Exception as e:
-        print("Exception when calling EmailApi->email_domains_inbound_routes_create: %s\n" % e)
+        print("Exception when calling EmailApi->email_domains_destroy: %s\n" % e)
 ```
 
 
@@ -563,12 +552,11 @@ with pidginhost_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domain_pk** | **int**|  | 
- **inbound_route_create_request** | [**InboundRouteCreateRequest**](InboundRouteCreateRequest.md)|  | 
+ **id** | **int**| A unique integer value identifying this sending domain. | 
 
 ### Return type
 
-[**InboundRouteWriteResponse**](InboundRouteWriteResponse.md)
+void (empty response body)
 
 ### Authorization
 
@@ -576,26 +564,21 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
 
 ### HTTP response details
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** |  |  -  |
+**204** | No response body |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **email_domains_inbound_routes_list**
 > PaginatedInboundRouteList email_domains_inbound_routes_list(domain_pk, page=page)
 
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
 ### Example
 
@@ -856,12 +839,10 @@ Name | Type | Description  | Notes
 # **email_domains_rotate_dkim_create**
 > SendingDomain email_domains_rotate_dkim_create(id)
 
-Intersect the beta gate and IAM with the configured API permissions.
+Create a new DKIM key. The old one signs mail until the new DNS record is verified.
 
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
+With manual DNS, publish the returned `dkim_record` under the new `dkim_selector`, then call verify.
+Keep the record of `dkim_previous_selector` until `dkim_previous_retire_at`.
 
 ### Example
 
@@ -931,97 +912,6 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **email_domains_toggle_inbound_create**
-> SendingDomain email_domains_toggle_inbound_create(id, toggle_inbound_request=toggle_inbound_request)
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
-### Example
-
-* Api Key Authentication (tokenAuth):
-* Api Key Authentication (cookieAuth):
-
-```python
-import pidginhost_sdk
-from pidginhost_sdk.models.sending_domain import SendingDomain
-from pidginhost_sdk.models.toggle_inbound_request import ToggleInboundRequest
-from pidginhost_sdk.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://www.pidginhost.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = pidginhost_sdk.Configuration(
-    host = "https://www.pidginhost.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: tokenAuth
-configuration.api_key['tokenAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['tokenAuth'] = 'Bearer'
-
-# Configure API key authorization: cookieAuth
-configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with pidginhost_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = pidginhost_sdk.EmailApi(api_client)
-    id = 56 # int | A unique integer value identifying this sending domain.
-    toggle_inbound_request = pidginhost_sdk.ToggleInboundRequest() # ToggleInboundRequest |  (optional)
-
-    try:
-        api_response = api_instance.email_domains_toggle_inbound_create(id, toggle_inbound_request=toggle_inbound_request)
-        print("The response of EmailApi->email_domains_toggle_inbound_create:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling EmailApi->email_domains_toggle_inbound_create: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **int**| A unique integer value identifying this sending domain. | 
- **toggle_inbound_request** | [**ToggleInboundRequest**](ToggleInboundRequest.md)|  | [optional] 
-
-### Return type
-
-[**SendingDomain**](SendingDomain.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1120,189 +1010,10 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **email_inbound_routes_create**
-> InboundRouteWriteResponse email_inbound_routes_create(inbound_route_create_request)
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
-### Example
-
-* Api Key Authentication (tokenAuth):
-* Api Key Authentication (cookieAuth):
-
-```python
-import pidginhost_sdk
-from pidginhost_sdk.models.inbound_route_create_request import InboundRouteCreateRequest
-from pidginhost_sdk.models.inbound_route_write_response import InboundRouteWriteResponse
-from pidginhost_sdk.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://www.pidginhost.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = pidginhost_sdk.Configuration(
-    host = "https://www.pidginhost.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: tokenAuth
-configuration.api_key['tokenAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['tokenAuth'] = 'Bearer'
-
-# Configure API key authorization: cookieAuth
-configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with pidginhost_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = pidginhost_sdk.EmailApi(api_client)
-    inbound_route_create_request = pidginhost_sdk.InboundRouteCreateRequest() # InboundRouteCreateRequest | 
-
-    try:
-        api_response = api_instance.email_inbound_routes_create(inbound_route_create_request)
-        print("The response of EmailApi->email_inbound_routes_create:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling EmailApi->email_inbound_routes_create: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **inbound_route_create_request** | [**InboundRouteCreateRequest**](InboundRouteCreateRequest.md)|  | 
-
-### Return type
-
-[**InboundRouteWriteResponse**](InboundRouteWriteResponse.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**201** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **email_inbound_routes_destroy**
-> email_inbound_routes_destroy(id)
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
-### Example
-
-* Api Key Authentication (tokenAuth):
-* Api Key Authentication (cookieAuth):
-
-```python
-import pidginhost_sdk
-from pidginhost_sdk.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://www.pidginhost.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = pidginhost_sdk.Configuration(
-    host = "https://www.pidginhost.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: tokenAuth
-configuration.api_key['tokenAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['tokenAuth'] = 'Bearer'
-
-# Configure API key authorization: cookieAuth
-configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with pidginhost_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = pidginhost_sdk.EmailApi(api_client)
-    id = 56 # int | A unique integer value identifying this inbound route.
-
-    try:
-        api_instance.email_inbound_routes_destroy(id)
-    except Exception as e:
-        print("Exception when calling EmailApi->email_inbound_routes_destroy: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **int**| A unique integer value identifying this inbound route. | 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: Not defined
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**204** | No response body |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **email_inbound_routes_list**
 > PaginatedInboundRouteList email_inbound_routes_list(page=page)
 
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
 ### Example
 
@@ -1382,106 +1093,10 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **email_inbound_routes_partial_update**
-> InboundRouteWriteResponse email_inbound_routes_partial_update(id, patched_inbound_route_create_request=patched_inbound_route_create_request)
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
-### Example
-
-* Api Key Authentication (tokenAuth):
-* Api Key Authentication (cookieAuth):
-
-```python
-import pidginhost_sdk
-from pidginhost_sdk.models.inbound_route_write_response import InboundRouteWriteResponse
-from pidginhost_sdk.models.patched_inbound_route_create_request import PatchedInboundRouteCreateRequest
-from pidginhost_sdk.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://www.pidginhost.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = pidginhost_sdk.Configuration(
-    host = "https://www.pidginhost.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: tokenAuth
-configuration.api_key['tokenAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['tokenAuth'] = 'Bearer'
-
-# Configure API key authorization: cookieAuth
-configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with pidginhost_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = pidginhost_sdk.EmailApi(api_client)
-    id = 56 # int | A unique integer value identifying this inbound route.
-    patched_inbound_route_create_request = pidginhost_sdk.PatchedInboundRouteCreateRequest() # PatchedInboundRouteCreateRequest |  (optional)
-
-    try:
-        api_response = api_instance.email_inbound_routes_partial_update(id, patched_inbound_route_create_request=patched_inbound_route_create_request)
-        print("The response of EmailApi->email_inbound_routes_partial_update:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling EmailApi->email_inbound_routes_partial_update: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **int**| A unique integer value identifying this inbound route. | 
- **patched_inbound_route_create_request** | [**PatchedInboundRouteCreateRequest**](PatchedInboundRouteCreateRequest.md)|  | [optional] 
-
-### Return type
-
-[**InboundRouteWriteResponse**](InboundRouteWriteResponse.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **email_inbound_routes_retrieve**
 > InboundRoute email_inbound_routes_retrieve(id)
 
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
 ### Example
 
@@ -1562,9 +1177,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **email_messages_retrieve**
-> Dict[str, object] email_messages_retrieve(message_id)
+> EmailMessageDetail email_messages_retrieve(message_id)
 
-Look up a single message via Postal v3 legacy API using the server's own token.
+Show what happened to one message.
 
 ### Example
 
@@ -1573,6 +1188,7 @@ Look up a single message via Postal v3 legacy API using the server's own token.
 
 ```python
 import pidginhost_sdk
+from pidginhost_sdk.models.email_message_detail import EmailMessageDetail
 from pidginhost_sdk.rest import ApiException
 from pprint import pprint
 
@@ -1624,7 +1240,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**Dict[str, object]**
+[**EmailMessageDetail**](EmailMessageDetail.md)
 
 ### Authorization
 
@@ -2064,6 +1680,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**503** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2516,182 +2133,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **email_services_dedicated_ip_create**
-> EmailService email_services_dedicated_ip_create(id)
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
-### Example
-
-* Api Key Authentication (tokenAuth):
-* Api Key Authentication (cookieAuth):
-
-```python
-import pidginhost_sdk
-from pidginhost_sdk.models.email_service import EmailService
-from pidginhost_sdk.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://www.pidginhost.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = pidginhost_sdk.Configuration(
-    host = "https://www.pidginhost.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: tokenAuth
-configuration.api_key['tokenAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['tokenAuth'] = 'Bearer'
-
-# Configure API key authorization: cookieAuth
-configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with pidginhost_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = pidginhost_sdk.EmailApi(api_client)
-    id = 56 # int | A unique integer value identifying this email service.
-
-    try:
-        api_response = api_instance.email_services_dedicated_ip_create(id)
-        print("The response of EmailApi->email_services_dedicated_ip_create:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling EmailApi->email_services_dedicated_ip_create: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **int**| A unique integer value identifying this email service. | 
-
-### Return type
-
-[**EmailService**](EmailService.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **email_services_dedicated_ip_destroy**
-> EmailService email_services_dedicated_ip_destroy(id)
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
-### Example
-
-* Api Key Authentication (tokenAuth):
-* Api Key Authentication (cookieAuth):
-
-```python
-import pidginhost_sdk
-from pidginhost_sdk.models.email_service import EmailService
-from pidginhost_sdk.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://www.pidginhost.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = pidginhost_sdk.Configuration(
-    host = "https://www.pidginhost.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: tokenAuth
-configuration.api_key['tokenAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['tokenAuth'] = 'Bearer'
-
-# Configure API key authorization: cookieAuth
-configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with pidginhost_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = pidginhost_sdk.EmailApi(api_client)
-    id = 56 # int | A unique integer value identifying this email service.
-
-    try:
-        api_response = api_instance.email_services_dedicated_ip_destroy(id)
-        print("The response of EmailApi->email_services_dedicated_ip_destroy:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling EmailApi->email_services_dedicated_ip_destroy: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **int**| A unique integer value identifying this email service. | 
-
-### Return type
-
-[**EmailService**](EmailService.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **email_services_domains_create**
 > SendingDomain email_services_domains_create(service_pk, domain_add_request)
 
@@ -2962,13 +2403,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **email_services_messages_retrieve**
-> EmailMessageList email_services_messages_retrieve(service_pk, page=page, per_page=per_page)
+> EmailMessageList email_services_messages_retrieve(service_pk, page=page, per_page=per_page, recipient=recipient)
 
-List recently observed messages for a customer's email service.
-
-Postal v3 legacy API exposes per-message lookups only; phclient builds the
-list locally from webhook events. Each message_id is deduped, keeping the
-most recent event_type as the message status.
+List the messages an email service sent in the last 90 days, one row per recipient.
 
 ### Example
 
@@ -3011,9 +2448,10 @@ with pidginhost_sdk.ApiClient(configuration) as api_client:
     service_pk = 56 # int | 
     page = 56 # int | Page number, starting at 1. (optional)
     per_page = 56 # int | Page size, capped at 200; defaults to 50. (optional)
+    recipient = 'recipient_example' # str | Show only recipients whose address contains this text. (optional)
 
     try:
-        api_response = api_instance.email_services_messages_retrieve(service_pk, page=page, per_page=per_page)
+        api_response = api_instance.email_services_messages_retrieve(service_pk, page=page, per_page=per_page, recipient=recipient)
         print("The response of EmailApi->email_services_messages_retrieve:\n")
         pprint(api_response)
     except Exception as e:
@@ -3030,6 +2468,7 @@ Name | Type | Description  | Notes
  **service_pk** | **int**|  | 
  **page** | **int**| Page number, starting at 1. | [optional] 
  **per_page** | **int**| Page size, capped at 200; defaults to 50. | [optional] 
+ **recipient** | **str**| Show only recipients whose address contains this text. | [optional] 
 
 ### Return type
 

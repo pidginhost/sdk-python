@@ -6,7 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message_id** | **str** |  | 
-**status** | **str** |  | 
+**recipient** | **str** |  | 
+**status** | [**EmailMessageStatusEnum**](EmailMessageStatusEnum.md) |  | 
+**reason** | **str** | Why the message is delayed or was not delivered. Empty otherwise. | 
 **last_event_at** | **str** |  | 
 
 ## Example

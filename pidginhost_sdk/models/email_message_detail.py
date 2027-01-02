@@ -18,23 +18,25 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
-from pidginhost_sdk.models.mode_enum import ModeEnum
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List
+from pidginhost_sdk.models.email_message_event import EmailMessageEvent
+from pidginhost_sdk.models.email_message_status_enum import EmailMessageStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class PatchedInboundRouteCreateRequest(BaseModel):
+class EmailMessageDetail(BaseModel):
     """
-    PatchedInboundRouteCreateRequest
+    EmailMessageDetail
     """ # noqa: E501
-    pattern: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=128)]] = None
-    mode: Optional[ModeEnum] = None
-    webhook_url: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
-    forward_to: Optional[Annotated[str, Field(strict=True, max_length=254)]] = None
-    __properties: ClassVar[List[str]] = ["pattern", "mode", "webhook_url", "forward_to"]
+    message_id: StrictStr
+    recipient: StrictStr
+    status: EmailMessageStatusEnum
+    reason: StrictStr = Field(description="Why the message is delayed or was not delivered. Empty otherwise.")
+    last_event_at: StrictStr
+    events: List[EmailMessageEvent]
+    __properties: ClassVar[List[str]] = ["message_id", "recipient", "status", "reason", "last_event_at", "events"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -54,7 +56,7 @@ class PatchedInboundRouteCreateRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of PatchedInboundRouteCreateRequest from a JSON string"""
+        """Create an instance of EmailMessageDetail from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -75,11 +77,17 @@ class PatchedInboundRouteCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in events (list)
+        _items = []
+        if self.events:
+            for _item_events in self.events:
+                _items.append(_item_events.to_dict() if _item_events is not None else None)
+            _dict['events'] = _items
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of PatchedInboundRouteCreateRequest from a dict"""
+        """Create an instance of EmailMessageDetail from a dict"""
         if obj is None:
             return None
 
@@ -87,10 +95,12 @@ class PatchedInboundRouteCreateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "pattern": obj.get("pattern"),
-            "mode": obj.get("mode"),
-            "webhook_url": obj.get("webhook_url"),
-            "forward_to": obj.get("forward_to")
+            "message_id": obj.get("message_id"),
+            "recipient": obj.get("recipient"),
+            "status": obj.get("status"),
+            "reason": obj.get("reason"),
+            "last_event_at": obj.get("last_event_at"),
+            "events": [EmailMessageEvent.from_dict(_item) for _item in obj["events"]] if obj.get("events") is not None else None
         })
         return _obj
 

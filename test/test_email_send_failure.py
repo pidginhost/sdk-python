@@ -15,10 +15,10 @@
 
 import unittest
 
-from pidginhost_sdk.models.toggle_inbound_request import ToggleInboundRequest
+from pidginhost_sdk.models.email_send_failure import EmailSendFailure
 
-class TestToggleInboundRequest(unittest.TestCase):
-    """ToggleInboundRequest unit test stubs"""
+class TestEmailSendFailure(unittest.TestCase):
+    """EmailSendFailure unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,25 +26,32 @@ class TestToggleInboundRequest(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> ToggleInboundRequest:
-        """Test ToggleInboundRequest
+    def make_instance(self, include_optional) -> EmailSendFailure:
+        """Test EmailSendFailure
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `ToggleInboundRequest`
+        # uncomment below to create an instance of `EmailSendFailure`
         """
-        model = ToggleInboundRequest()
+        model = EmailSendFailure()
         if include_optional:
-            return ToggleInboundRequest(
-                enable = True
+            return EmailSendFailure(
+                message = '',
+                messages = [
+                    pidginhost_sdk.models.sent_message.SentMessage(
+                        address = '', 
+                        message_id = '', 
+                        status = null, )
+                    ]
             )
         else:
-            return ToggleInboundRequest(
+            return EmailSendFailure(
+                message = '',
         )
         """
 
-    def testToggleInboundRequest(self):
-        """Test ToggleInboundRequest"""
+    def testEmailSendFailure(self):
+        """Test EmailSendFailure"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

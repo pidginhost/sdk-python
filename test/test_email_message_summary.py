@@ -37,13 +37,17 @@ class TestEmailMessageSummary(unittest.TestCase):
         if include_optional:
             return EmailMessageSummary(
                 message_id = '',
-                status = '',
+                recipient = '',
+                status = 'accepted',
+                reason = '',
                 last_event_at = ''
             )
         else:
             return EmailMessageSummary(
                 message_id = '',
-                status = '',
+                recipient = '',
+                status = 'accepted',
+                reason = '',
                 last_event_at = '',
         )
         """
